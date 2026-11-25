@@ -1,0 +1,50 @@
+---
+/** Méthode et sources (page de confiance, RECETTE §8.2) : règles appliquées, hypothèses, tests, limites, toutes les sources. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMoney, formatPercent, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const $ = (n: number) => formatMoney(n, 0, lang);
+const pc = (x: number) => formatPercent(x, 1, lang);
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const title = 'Debt options checker method: UK rules, sources and tests';
+const description = 'How the debt options checker works: the DRO, IVA, bankruptcy and trust deed limits, bailiff fees, DEA tables and time limits it applies, and its limits.';
+const h1 = 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const iva = M.ivaEstimate({ debt: 22000, monthly: 220 });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <p>Every limit, fee and rate on this site sits in one data file, read on {d(P.retrieved_at)} from legislation.gov.uk, GOV.UK and the free advice services. No page types a figure by hand: tables and examples are computed from that file by the same engine as the calculators.</p>
+    <h2>1. Eligibility tests</h2>
+    <p>A debt relief order is open when debts are {$(P.dro.maxDebt)} or less, the monthly surplus {$(P.dro.maxSurplusMonthly)} or less, assets {$(P.dro.maxAssets)} or less and a vehicle worth less than {$(P.dro.maxVehicle)}, with residence in England or Wales. In the home page checker, home equity counts as an asset. A protected trust deed needs {$(P.trustDeed.minDebt)} of debts. The checker cannot test everything an adviser checks, such as payments to relatives or sales below value in the last two years.</p>
+    <h2>2. Estimates</h2>
+    <ul>
+      <li>IVA: {P.iva.standardMonths} monthly payments, {P.iva.standardMonths + P.iva.equityExtraMonths} if equity ({pc(P.iva.equityShare)} of value minus secured debts) is over {$(P.iva.equityThreshold)}; fees at {$(P.iva.averageFees)} unless you enter another figure. Example: {$(22000)} at {$(220)} a month gives {$(iva.writtenOff)} written off.</li>
+      <li>Debt management plan: months to repay at your payment, interest frozen unless you enter a rate.</li>
+      <li>Bankruptcy: fee {$(P.bankruptcy.fee)} plus income payments equal to your whole surplus for {P.bankruptcy.ipaMaxMonths} months, a cautious upper estimate.</li>
+      <li>Trust deed: {P.trustDeed.paymentMonths} monthly contributions minus the fees you enter.</li>
+    </ul>
+    <h2>3. Creditor action</h2>
+    <p>Bailiff fees follow Tables 1 and 2 of the Taking Control of Goods (Fees) Regulations 2014 as in force from {d(P.tcg.effectiveFrom)}. Direct earnings attachments use DWP Tables A and B with the {pc(P.dea.protectedShare)} protected floor; council tax attachments use Schedule 4 of the 1992 regulations (England and Wales columns). Judgment interest is 8% a year from {$(P.ccj.interestMin)}, not on regulated consumer credit. Time limits: {P.limitation.ewYears} years in England and Wales, {P.limitation.niYears} in Northern Ireland, {P.limitation.scotYears} in Scotland.</p>
+    <h2>4. Tests</h2>
+    <p>The engine is covered by automated tests, run before every publication: each limit at the boundary (for example {$(P.dro.maxVehicle - 1)} passes and {$(P.dro.maxVehicle)} fails for a vehicle), the Citizens Advice equity example, bailiff fees on both tables, DEA bands at the edges, judgment interest, breathing space dates and the time limits for each nation. A failing test blocks publication.</p>
+    <h2>What this site does not do</h2>
+    <ul>
+      <li>It gives no advice and recommends no firm. Results are estimates from public rules.</li>
+      <li>It asks for no personal details and stores nothing you type: the calculation runs in your browser.</li>
+      <li>It is not linked to any lender, debt firm, insolvency practitioner or government body, and takes no commission.</li>
+    </ul>
+    <h2>Updates</h2>
+    <p>The figures are reread at least every six months and whenever a change is announced (thresholds valid until {d(P.valid_to)} unless changed earlier). Report an error to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>: it is checked against the source, corrected and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label.en}</a></li>)}</ul>
+  </div>
+</PageLayout>

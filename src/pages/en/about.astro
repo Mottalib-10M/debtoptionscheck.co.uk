@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Debt Options Check: who publishes it, why and its sources" description="Who publishes Debt Options Check, why an independent UK debt solutions checker with no lead capture exists, where its figures come from and how to reach us." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Debt Options Check</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Debt Options Check is published by Radif Partners. It answers a question many people search for late at night, alone with a pile of letters: which debt solutions are open to me, and what would each one cost?</p>
+    <h2>Why this site exists</h2>
+    <p>Search for “IVA calculator” or “debt write off” and most results are firms that ask for your phone number before showing any figure, and are paid by the solution they sell. Official pages, on the other hand, describe the rules well but do not apply them to your numbers. We take the official limits, fees and tables, cite and date them, and turn them into calculators that give a result straight away, with no details asked.</p>
+    <h2>Where the figures come from</h2>
+    <p>From legislation.gov.uk, GOV.UK (Insolvency Service, DWP, HM Courts and Tribunals Service), the Accountant in Bankruptcy and Citizens Advice, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page. The rules applied are set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a debt adviser, an insolvency practitioner, a lender, a debt collector or a government body. We are not authorised by the Financial Conduct Authority to give debt advice and do not give it. We sell no debt solution, pass on no details and take no commission or referral fee from anyone.</p>
+    <h2>Where to get advice</h2>
+    <p>For advice on your own situation, use a free, regulated service: <a href={P.sources.stepChange.url} target="_blank" rel="nofollow noopener noreferrer">StepChange</a>, <a href={P.sources.nationalDebtline.url} target="_blank" rel="nofollow noopener noreferrer">National Debtline</a> or the <a href={P.sources.moneyHelper.url} target="_blank" rel="nofollow noopener noreferrer">MoneyHelper debt advice locator</a>. None of them is linked to us.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no account. The calculations run in your browser: nothing you type is sent to us. If advertising ever appears, it will never be for debt solutions, never sit above a calculator and never be presented as a recommendation.</p>
+    <h2>Write to us</h2><p>A threshold has changed, a rule is summed up wrongly, a result looks odd: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Please do not send personal financial details. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Thresholds read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

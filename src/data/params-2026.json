@@ -1,0 +1,500 @@
+{
+  "_lisezmoi": "Every rule the calculators apply lives here (RECETTE §4), read on the official text cited in « sources » on the date given. England and Wales unless the key says Scotland. Nothing here is advice: the site always says so and points to free debt advice.",
+  "year": 2026,
+  "retrieved_at": "2026-11-25",
+  "valid_from": "2026-11-25",
+  "valid_to": "2027-04-30",
+  "sources": {
+    "droGuide": {
+      "url": "https://www.gov.uk/guidance/how-to-get-a-debt-relief-order-dro",
+      "label": {
+        "en": "Insolvency Service (GOV.UK): How to get a Debt Relief Order (DRO)"
+      },
+      "published": "2024-06-28"
+    },
+    "droAdvisers": {
+      "url": "https://www.gov.uk/guidance/debt-relief-orders-guidance-for-debt-advisers",
+      "label": {
+        "en": "Insolvency Service (GOV.UK): Debt relief orders, guidance for debt advisers"
+      }
+    },
+    "si2024_626": {
+      "url": "https://www.legislation.gov.uk/uksi/2024/626/made",
+      "label": {
+        "en": "Insolvency Proceedings (Monetary Limits) (Amendment) Order 2024 (SI 2024/626): DRO debt limit £50,000"
+      },
+      "published": "2024-06-28"
+    },
+    "si2021_673": {
+      "url": "https://www.legislation.gov.uk/uksi/2021/673/made",
+      "label": {
+        "en": "Insolvency Proceedings (Monetary Limits) (Amendment) Order 2021 (SI 2021/673): monthly surplus £75, property £2,000"
+      },
+      "published": "2021-06-29"
+    },
+    "si2024_622": {
+      "url": "https://www.legislation.gov.uk/uksi/2024/622/made",
+      "label": {
+        "en": "Insolvency (England and Wales) (Amendment) Rules 2024 (SI 2024/622): vehicle allowance £4,000"
+      },
+      "published": "2024-06-28"
+    },
+    "bankruptcy": {
+      "url": "https://www.gov.uk/becoming-bankrupt",
+      "label": {
+        "en": "GOV.UK: Becoming bankrupt (fee, income payments, discharge, your home)"
+      },
+      "published": "2024-07-24"
+    },
+    "ivaCa": {
+      "url": "https://www.citizensadvice.org.uk/debt-and-money/debt-solutions/individual-voluntary-arrangements/individual-voluntary-arrangements-explained/check-if-you-can-afford-an-individual-voluntary-arrangement",
+      "label": {
+        "en": "Citizens Advice: Check if you can afford an IVA (85% equity rule, fees, spare income)"
+      }
+    },
+    "ivaProtocol": {
+      "url": "https://www.gov.uk/government/publications/individual-voluntary-arrangement-iva-protocol",
+      "label": {
+        "en": "Insolvency Service (GOV.UK): IVA Protocol, standard terms for straightforward consumer IVAs"
+      }
+    },
+    "tcg": {
+      "url": "https://www.legislation.gov.uk/uksi/2014/1/schedule",
+      "label": {
+        "en": "Taking Control of Goods (Fees) Regulations 2014, Schedule, Tables 1 and 2 as substituted from 1 May 2026 by SI 2026/366"
+      },
+      "published": "2026-05-01"
+    },
+    "deaGuide": {
+      "url": "https://www.gov.uk/government/publications/direct-earnings-attachment-an-employers-guide/direct-earnings-attachment-a-guide-for-employers",
+      "label": {
+        "en": "DWP (GOV.UK): Direct Earnings Attachment, a guide for employers (Tables A and B)"
+      },
+      "published": "2026-05-08"
+    },
+    "ctRegsSch4": {
+      "url": "https://www.legislation.gov.uk/uksi/1992/613/schedule/4",
+      "label": {
+        "en": "Council Tax (Administration and Enforcement) Regulations 1992, Schedule 4: attachment of earnings deductions"
+      }
+    },
+    "ccjGuide": {
+      "url": "https://www.gov.uk/county-court-judgments-ccj-for-debt",
+      "label": {
+        "en": "GOV.UK: County court judgments (CCJs) for debt (one month, register, certificates)"
+      }
+    },
+    "interestOrder1991": {
+      "url": "https://www.legislation.gov.uk/uksi/1991/1184",
+      "label": {
+        "en": "County Courts (Interest on Judgment Debts) Order 1991 (SI 1991/1184), article 2"
+      },
+      "published": "1991-07-01"
+    },
+    "rate1993": {
+      "url": "https://www.legislation.gov.uk/uksi/1993/564/made",
+      "label": {
+        "en": "Judgment Debts (Rate of Interest) Order 1993 (SI 1993/564): 8% a year"
+      },
+      "published": "1993-04-01"
+    },
+    "limitationAct": {
+      "url": "https://www.legislation.gov.uk/ukpga/1980/58",
+      "label": {
+        "en": "Limitation Act 1980, sections 5, 9, 20, 24 and 29 (England and Wales)"
+      }
+    },
+    "prescriptionScot": {
+      "url": "https://www.legislation.gov.uk/ukpga/1973/52/section/6",
+      "label": {
+        "en": "Prescription and Limitation (Scotland) Act 1973, section 6 (five-year prescription)"
+      }
+    },
+    "limitationNI": {
+      "url": "https://www.legislation.gov.uk/nisi/1989/1339/article/6",
+      "label": {
+        "en": "Limitation (Northern Ireland) Order 1989, article 6 (six years)"
+      }
+    },
+    "breathing": {
+      "url": "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors",
+      "label": {
+        "en": "Insolvency Service (GOV.UK): Debt Respite Scheme (Breathing Space) guidance for creditors"
+      },
+      "published": "2023-06-09"
+    },
+    "breathingRegs": {
+      "url": "https://www.legislation.gov.uk/uksi/2020/1311",
+      "label": {
+        "en": "Debt Respite Scheme (Breathing Space Moratorium and Mental Health Crisis Moratorium) (England and Wales) Regulations 2020"
+      }
+    },
+    "ptdRegs": {
+      "url": "https://www.legislation.gov.uk/ssi/2013/318",
+      "label": {
+        "en": "Protected Trust Deeds (Scotland) Regulations 2013 (minimum debt £5,000, 48-month payment period)"
+      }
+    },
+    "aibPtd": {
+      "url": "https://www.aib.gov.uk/publications/notes-for-guidance-protected-trust-deeds-bankruptcy-scotland-act-2016/1-general-principles/13-protected-trust-deeds",
+      "label": {
+        "en": "Accountant in Bankruptcy: Notes for guidance, protected trust deeds"
+      }
+    },
+    "chargingThreshold": {
+      "url": "https://www.legislation.gov.uk/uksi/2013/491",
+      "label": {
+        "en": "Charging Orders (Orders for Sale: Financial Thresholds) Regulations 2013 (SI 2013/491): £1,000"
+      },
+      "published": "2013-04-06"
+    },
+    "chargingAct": {
+      "url": "https://www.legislation.gov.uk/ukpga/1979/53",
+      "label": {
+        "en": "Charging Orders Act 1979"
+      }
+    },
+    "aoeAct": {
+      "url": "https://www.legislation.gov.uk/ukpga/1971/32",
+      "label": {
+        "en": "Attachment of Earnings Act 1971 (protected earnings rate, normal deduction rate)"
+      }
+    },
+    "ctRegs": {
+      "url": "https://www.legislation.gov.uk/uksi/1992/613",
+      "label": {
+        "en": "Council Tax (Administration and Enforcement) Regulations 1992 (reminders, liability orders, recovery)"
+      }
+    },
+    "moneyHelper": {
+      "url": "https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator",
+      "label": {
+        "en": "MoneyHelper (government-backed): free debt advice locator"
+      }
+    },
+    "stepChange": {
+      "url": "https://www.stepchange.org/",
+      "label": {
+        "en": "StepChange Debt Charity: free debt advice"
+      }
+    },
+    "nationalDebtline": {
+      "url": "https://nationaldebtline.org/",
+      "label": {
+        "en": "National Debtline: free debt advice"
+      }
+    }
+  },
+  "dro": {
+    "maxDebt": 50000,
+    "maxSurplusMonthly": 75,
+    "maxAssets": 2000,
+    "maxVehicle": 4000,
+    "fee": 0,
+    "lengthMonths": 12,
+    "residenceYears": 3,
+    "repeatYears": 6,
+    "creditFileYears": 6,
+    "_src": "droGuide (28.06.2024), SI 2024/626 (debts), SI 2021/673 (surplus, property), SI 2024/622 (vehicle). Fee abolished 6 April 2024: GOV.UK « You do not need to pay for a DRO ». Scotland and Northern Ireland: not available (Scotland has the Minimal Asset Process, NI its own DRO)."
+  },
+  "bankruptcy": {
+    "fee": 680,
+    "creditorPetitionMin": 5000,
+    "dischargeMonths": 12,
+    "ipaMaxMonths": 36,
+    "homeEquityThreshold": 1000,
+    "homeReturnYears": 3,
+    "creditDisclosure": 500,
+    "creditFileYears": 6,
+    "_src": "bankruptcy (GOV.UK Becoming bankrupt, 24.07.2024): £680; creditor petition from £5,000; discharge after 12 months; IPA up to 3 years; trustee acts on home equity over £1,000, home usually transferred back if not dealt with in 3 years; credit over £500 must be disclosed. Scotland and NI have their own bankruptcy rules: not modelled."
+  },
+  "iva": {
+    "standardMonths": 60,
+    "equityExtraMonths": 12,
+    "equityShare": 0.85,
+    "equityThreshold": 10000,
+    "typicalMinSurplus": 100,
+    "typicalMinDebt": 10000,
+    "averageFees": 5000,
+    "creditDisclosure": 500,
+    "_src": "ivaCa (Citizens Advice, read 25.11.2026): usually at least £100 spare a month; usually suited to debts over £10,000; available equity = 85% of value minus mortgages and secured loans; equity over £10,000 adds a year (6 years instead of 5); fees around £5,000 on average. IVA Protocol (GOV.UK) for the standard 60-month consumer IVA. Fees are not regulated by a scale: the site shows them as an assumption the reader can change."
+  },
+  "dmp": {
+    "_src": "No statutory figures: a DMP is an informal agreement, creditors may refuse it and are not obliged to freeze interest. The calculator assumes interest frozen unless the reader enters a rate; free providers charge no fee (StepChange, PayPlan, National Debtline)."
+  },
+  "tcg": {
+    "effectiveFrom": "2026-05-01",
+    "general": {
+      "compliance": 79,
+      "enforcement": 247,
+      "sale": 116,
+      "threshold": 1900,
+      "pctEnforcement": 0.075,
+      "pctSale": 0.075
+    },
+    "highCourt": {
+      "compliance": 79,
+      "firstEnforcement": 200,
+      "secondEnforcement": 520,
+      "sale": 550,
+      "threshold": 1200,
+      "pctFirst": 0.075,
+      "pctSale": 0.075
+    },
+    "before2026": {
+      "compliance": 75,
+      "enforcement": 235,
+      "sale": 110,
+      "threshold": 1500,
+      "pct": 0.075
+    },
+    "_src": "tcg: Schedule to SI 2014/1, Table 1 (enforcement other than under a High Court writ) and Table 2 (High Court writ) as substituted on 1.5.2026 by SI 2026/366 reg. 3(6) (with reg. 1(3)); percentage fee on the sum to be recovered exceeding the threshold. Old Table 1 kept to explain council letters still quoting £75/£235.",
+    "noticeClearDays": 7
+  },
+  "dea": {
+    "protectedShare": 0.6,
+    "adminFee": 1,
+    "standard": [
+      {
+        "upToMonthly": 430,
+        "upToWeekly": 100,
+        "upToDaily": 15,
+        "pct": 0
+      },
+      {
+        "upToMonthly": 690,
+        "upToWeekly": 160,
+        "upToDaily": 23,
+        "pct": 3
+      },
+      {
+        "upToMonthly": 950,
+        "upToWeekly": 220,
+        "upToDaily": 32,
+        "pct": 5
+      },
+      {
+        "upToMonthly": 1160,
+        "upToWeekly": 270,
+        "upToDaily": 39,
+        "pct": 7
+      },
+      {
+        "upToMonthly": 1615,
+        "upToWeekly": 375,
+        "upToDaily": 54,
+        "pct": 11
+      },
+      {
+        "upToMonthly": 2240,
+        "upToWeekly": 520,
+        "upToDaily": 75,
+        "pct": 15
+      },
+      {
+        "upToMonthly": null,
+        "upToWeekly": null,
+        "upToDaily": null,
+        "pct": 20
+      }
+    ],
+    "higher": [
+      {
+        "upToMonthly": 430,
+        "upToWeekly": 100,
+        "upToDaily": 15,
+        "pct": 5
+      },
+      {
+        "upToMonthly": 690,
+        "upToWeekly": 160,
+        "upToDaily": 23,
+        "pct": 6
+      },
+      {
+        "upToMonthly": 950,
+        "upToWeekly": 220,
+        "upToDaily": 32,
+        "pct": 10
+      },
+      {
+        "upToMonthly": 1160,
+        "upToWeekly": 270,
+        "upToDaily": 39,
+        "pct": 14
+      },
+      {
+        "upToMonthly": 1615,
+        "upToWeekly": 375,
+        "upToDaily": 54,
+        "pct": 22
+      },
+      {
+        "upToMonthly": 2240,
+        "upToWeekly": 520,
+        "upToDaily": 75,
+        "pct": 30
+      },
+      {
+        "upToMonthly": null,
+        "upToWeekly": null,
+        "upToDaily": null,
+        "pct": 40
+      }
+    ],
+    "_src": "deaGuide (DWP, updated 08.05.2026): Table A (standard) and Table B (higher), net earnings = gross pay less income tax, Class 1 NI and pension contributions; total deductions may not leave less than 60% of net earnings; £1 employer admin charge per deduction. Bands « between £430.01 and £690 » etc.: upper bound inclusive."
+  },
+  "ctaeo": {
+    "england": {
+      "monthly": [
+        {
+          "upTo": 430,
+          "pct": 0
+        },
+        {
+          "upTo": 780,
+          "pct": 3
+        },
+        {
+          "upTo": 1050,
+          "pct": 5
+        },
+        {
+          "upTo": 1280,
+          "pct": 7
+        },
+        {
+          "upTo": 2010,
+          "pct": 12
+        },
+        {
+          "upTo": 2860,
+          "pct": 17
+        }
+      ],
+      "monthlyTopPct": 50,
+      "weekly": [
+        {
+          "upTo": 105,
+          "pct": 0
+        },
+        {
+          "upTo": 190,
+          "pct": 3
+        },
+        {
+          "upTo": 260,
+          "pct": 5
+        },
+        {
+          "upTo": 320,
+          "pct": 7
+        },
+        {
+          "upTo": 505,
+          "pct": 12
+        },
+        {
+          "upTo": 715,
+          "pct": 17
+        }
+      ],
+      "weeklyTopPct": 50
+    },
+    "wales": {
+      "monthly": [
+        {
+          "upTo": 300,
+          "pct": 0
+        },
+        {
+          "upTo": 550,
+          "pct": 3
+        },
+        {
+          "upTo": 740,
+          "pct": 5
+        },
+        {
+          "upTo": 900,
+          "pct": 7
+        },
+        {
+          "upTo": 1420,
+          "pct": 12
+        },
+        {
+          "upTo": 2020,
+          "pct": 17
+        }
+      ],
+      "monthlyTopPct": 50,
+      "weekly": [
+        {
+          "upTo": 75,
+          "pct": 0
+        },
+        {
+          "upTo": 135,
+          "pct": 3
+        },
+        {
+          "upTo": 185,
+          "pct": 5
+        },
+        {
+          "upTo": 225,
+          "pct": 7
+        },
+        {
+          "upTo": 355,
+          "pct": 12
+        },
+        {
+          "upTo": 505,
+          "pct": 17
+        }
+      ],
+      "weeklyTopPct": 50
+    },
+    "_src": "ctRegsSch4: Schedule 4, Tables A (weekly) and B (monthly). England: sums substituted for financial years from 1 April 2007 by SI 2006/3395. Wales: 1998 sums (SI 1998/295), not amended for Wales. Above the top band: 17% of the top band plus 50% of the remainder."
+  },
+  "ccj": {
+    "payInFullDays": 30,
+    "registerYears": 6,
+    "certificateFee": 19,
+    "interestMin": 5000,
+    "interestRate": 0.08,
+    "administrationOrderMax": 5000,
+    "_src": "ccjGuide (GOV.UK): pay in full within one month to have it removed; 6 years on the Register of Judgments, Orders and Fines; certificate of satisfaction or cancellation £19; administration order if total debts under £5,000. Interest: SI 1991/1184 art. 2 (county court judgments of £5,000 or more, none where the claim is under a regulated consumer credit agreement, none on an instalment until it falls due) at the Judgments Act 1838 rate of 8% (SI 1993/564). « One month » modelled as one calendar month.",
+    "highCourtTransferMin": 600
+  },
+  "charging": {
+    "orderForSaleMin": 1000,
+    "_src": "chargingThreshold: SI 2013/491 reg. 3, no order for sale to recover less than £1,000 where the judgment enforces a regulated consumer credit agreement."
+  },
+  "limitation": {
+    "ewYears": 6,
+    "scotYears": 5,
+    "niYears": 6,
+    "mortgageCapitalYears": 12,
+    "_src": "limitationAct s.5 (simple contract, 6 years), s.20 (principal secured by mortgage, 12 years; interest 6), s.29 (acknowledgment in writing or part payment restarts the clock), s.24 (judgment); prescriptionScot s.6 (5 years, extinguishes the debt; relevant acknowledgment interrupts); limitationNI art. 6 (6 years). Council tax, benefit overpayments and some tax debts follow their own rules: not modelled."
+  },
+  "breathing": {
+    "standardDays": 60,
+    "midwayFrom": 25,
+    "midwayTo": 35,
+    "mentalHealthExtraDays": 30,
+    "repeatMonths": 12,
+    "_src": "breathing (Insolvency Service guidance for creditors, 09.06.2023) on the Debt Respite Scheme Regulations 2020: standard breathing space up to 60 days, midway review between day 25 and day 35, one standard breathing space in 12 months; mental health crisis breathing space lasts the crisis treatment plus 30 days."
+  },
+  "trustDeed": {
+    "minDebt": 5000,
+    "paymentMonths": 48,
+    "_src": "ptdRegs (SSI 2013/318): total debts at least £5,000 when the deed is granted; contribution from income over a payment period of at least 48 months unless the trustee sets a shorter one. Trust deeds granted on or after 30 November 2016 are governed by the Bankruptcy (Scotland) Act 2016 (aibPtd)."
+  },
+  "councilTax": {
+    "reminderDays": 7,
+    "_src": "ctRegs reg. 23: an instalment unpaid after a reminder becomes, after the further 7 days, the whole of the remaining year's balance; a second failure in the same year loses instalments without a new reminder. Costs of the summons and liability order are set by each council and the magistrates: not modelled."
+  }
+}

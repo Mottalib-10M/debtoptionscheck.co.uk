@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+const ext = { target: '_blank', rel: 'nofollow noopener noreferrer' };
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Debt Options Check: report a threshold that has changed, a rule summed up wrongly, a question about the method, or embed a calculator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Need help with your debts?</h2>
+    <p>We cannot give advice on your situation or contact creditors for you. Free, confidential advisers can: <a href={P.sources.stepChange.url} {...ext}>StepChange</a>, <a href={P.sources.nationalDebtline.url} {...ext}>National Debtline</a> or the <a href={P.sources.moneyHelper.url} {...ext}>MoneyHelper debt advice locator</a>. If you are in crisis or thinking of harming yourself, call Samaritans on 116 123, free, day or night.</p>
+    <h2>Reporting an error</h2>
+    <p>Send the link to the official source that has changed, or the page link. Please do not send letters, account numbers or other personal details: we do not need them. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>Embedding a calculator</h2>
+    <p>Advice services, housing associations and local media can embed the checker for free. The code is on <a href={route('widget', lang)}>Embed the checker</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Debt Options Check; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,40 @@
+import type { MiniSpec } from '../mini-types';
+import { droCheck } from '../engine/debt';
+import { P } from '../engine/params';
+import { gbp, nationOptions, nationOf, path, yesNo } from './_kit';
+/** Test DRO critère par critère (dettes, reste mensuel, biens, véhicule, pays, DRO récent). */
+export default (): MiniSpec => ({
+  title: 'Debt relief order eligibility check',
+  cta: 'If not, see the other debt solutions',
+  exemple: 'Example for £12,000 of debts, £40 a month left over and an old car',
+  inputs: [
+    { id: 'debts', label: 'Total debts', def: 12000, unit: '£', max: 5_000_000, help: 'Count everything except fines, student loans and child maintenance.' },
+    { id: 'surplus', label: 'Money left each month after essential bills', def: 40, unit: '£', max: 100_000, help: 'Income minus rent, bills, food, travel. Can be zero.' },
+    { id: 'assets', label: 'Savings and valuables', def: 300, unit: '£', max: 5_000_000, help: 'Cash, savings, items you could sell. Not ordinary furniture.' },
+    { id: 'vehicle', label: 'Value of your car, if any', def: 1500, unit: '£', max: 1_000_000, help: 'What it would sell for today. 0 if none.' },
+    { id: 'nation', label: 'Where you live', def: 0, options: nationOptions(), avance: true },
+    { id: 'repeat', label: 'Had a DRO in the last 6 years', def: 0, options: yesNo(), avance: true },
+  ],
+  run: (v, touched) => {
+    const r = droCheck({ debts: v.debts, surplus: v.surplus, assets: v.assets, vehicle: v.vehicle, nation: nationOf(v.nation), droLast6y: v.repeat === 1 });
+    const D = P.dro;
+    const mark = (ok: boolean) => (ok ? 'OK' : 'Over the limit');
+    const c = (k: string) => r.checks.find((x) => x.key === k)!.ok;
+    const rows: Array<[string, string]> = [
+      [`Debts up to ${gbp(D.maxDebt)}`, mark(c('debts'))],
+      [`Left over up to ${gbp(D.maxSurplusMonthly)} a month`, mark(c('surplus'))],
+      [`Savings and valuables up to ${gbp(D.maxAssets)}`, mark(c('assets'))],
+      [`Car worth less than ${gbp(D.maxVehicle)}`, mark(c('vehicle'))],
+    ];
+    if (!c('nation')) rows.push(['England or Wales only', 'No: not available where you live']);
+    if (!c('repeat')) rows.push([`No DRO in the last ${D.repeatYears} years`, 'No']);
+    const ex = !touched || !Object.keys(touched).length;
+    const head: [string, string] = [ex ? 'Example result: debt relief order' : 'Debt relief order', r.eligible ? (ex ? 'This example qualifies' : 'You appear to qualify') : `Not eligible on ${r.failed.length} point${r.failed.length > 1 ? 's' : ''}`];
+    return {
+      head, rows,
+      alert: r.eligible ? `No fee. An approved adviser makes the application: debts are written off after ${D.lengthMonths} months.` : nationOf(v.nation) === 'scot' ? 'In Scotland the nearest route is the Minimal Asset Process or a trust deed.' : undefined,
+      go: r.eligible ? ['Find a free approved adviser →', path('debt-relief-order') + '#apply'] : nationOf(v.nation) === 'scot' ? ['Trust deed calculator →', path('trust-deed')] : ['Compare IVA, bankruptcy and DMP →', '/en/'],
+      note: 'Checks the legal limits only. The adviser also looks at payments to friends or family and sales below value in the last 2 years.',
+    };
+  },
+});

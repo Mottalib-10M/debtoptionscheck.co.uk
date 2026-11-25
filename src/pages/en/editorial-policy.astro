@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the UK debt rules and thresholds published here come from, how they become a calculator, who answers for them, how often they are checked and what happens after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong threshold can make someone think they qualify for a solution they do not, or rule out one that would help. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every figure and every rule summed up here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Sources</h2>
+    <ul>
+      <li><strong>Law and fees</strong>: legislation.gov.uk (statutes and statutory instruments, as amended) and GOV.UK guidance from the Insolvency Service, DWP and HM Courts and Tribunals Service; for Scotland, the Accountant in Bankruptcy.</li>
+      <li><strong>Practice</strong>, where the law sets no figure (average IVA fees, the minimum payment creditors usually accept): Citizens Advice, named as such on the page.</li>
+    </ul>
+    <p>No figure comes from a debt firm, a forum or an advert.</p>
+    <h2>No recommended firm, no advice</h2><p>We recommend no firm and none has paid to appear. Every result says it is an estimate and points to free regulated advice. We do not write about anyone's individual case.</p>
+    <h2>Checks before publication</h2><p>Every limit and table is covered by automated tests at its boundaries; an update that fails them is blocked.</p>
+    <h2>Update schedule</h2><p>Thresholds are reread at least every six months, and as soon as a change is announced (new fees, new limits, new DWP tables).</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Fix the data file and add a test.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any lender, debt management company, insolvency practitioner or collection agency. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
