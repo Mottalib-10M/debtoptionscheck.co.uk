@@ -117,9 +117,10 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const after = (
     <div className="mt-6 grid gap-3 md:grid-cols-2" data-options>
       <ul className="md:col-span-2 list-disc space-y-1 pl-5 text-sm text-navy-900" data-priorites>
-        <li><strong>Reminder text, email or letter, even from solicitors?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
+        <li><strong>Reminder call, text, email or letter, even from solicitors?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
         <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
         <li><strong>Court claim form?</strong> Reply within 14 days.</li>
+        <li><strong>Behind on gas or electricity?</strong> Suppliers must offer a payment plan first; cutting you off is rare. Ask your supplier for a plan.</li>
         <li><strong>Partner died?</strong> Debts only in their name are paid from what they left, not by you; joint debts are yours. Check with a free adviser before paying.</li>
         <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>
       </ul>
@@ -128,8 +129,8 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
           <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><span className="font-semibold text-navy-900">{o.name}</span><span className={`rounded border px-2 py-0.5 text-xs font-semibold ${BADGE_CLS[o.status]}`}>{o.badge ?? (ex ? BADGE_EX : BADGE)[o.status]}</span></span>
           <span className="mt-1 block text-sm text-navy-800">{o.why}</span>
           <span className="mt-1 block text-sm text-navy-700">{o.what}</span>
-          <span className="mt-2 block text-sm text-navy-800">Cost: {o.cost} · Length: {o.length}</span>
-          <span className="mt-1 block text-sm font-semibold text-navy-900">Written off: {o.writeOff}</span>
+          {o.status !== 'closed' && <span className="mt-2 block text-sm text-navy-800">Cost: {o.cost} · Length: {o.length}</span>}
+          {o.status !== 'closed' && <span className="mt-1 block text-sm font-semibold text-navy-900">Written off: {o.writeOff}</span>}
         </a>
       ))}
       <div className="md:col-span-2 rounded-lg border-l-4 border-[#C8102E] bg-[#EEF2FA] p-4" data-aide>
