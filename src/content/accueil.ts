@@ -35,7 +35,7 @@ ${h.table(['Solution', 'Who it suits', 'Cost', 'Length', 'Writes off'], [
   [h.a('bankruptcy', 'Bankruptcy'), 'Cannot pay, over DRO limits', `${h.gbp(B.fee)} + assets`, `${B.dischargeMonths} months, income payments up to ${B.ipaMaxMonths} months`, 'Most debts'],
   [h.a('trust-deed', 'Protected trust deed'), `Scotland, debts of ${h.gbp(T.minDebt)} or more`, 'Fees from contributions', `${T.paymentMonths} months`, 'What is left at the end'],
 ], 'Debt solutions in 2026', ['l', 'l', 'l', 'l', 'l'])}
-<h2>Step 1: work out your surplus</h2>
+<h2>Step 1: work out what is left each month (your surplus)</h2>
 <p>Your surplus is the money left each month after essential costs: rent or mortgage, council tax, energy, water, food, travel, phone, insurance, childcare and other necessary spending. It is the single figure that drives almost every decision. Advisers use a standard spending guide (the Standard Financial Statement in England, Wales and Northern Ireland, the Common Financial Tool in Scotland), so lenders accept the budget without arguing line by line.</p>
 <p>Be honest and complete. Leaving out spending makes the surplus look bigger than it is, which leads to payments you cannot keep. Including unrealistic spending can lead to a rejected application. If your income changes from month to month, use an average of the last three months.</p>
 <h2>Step 2: separate priority and other debts</h2>

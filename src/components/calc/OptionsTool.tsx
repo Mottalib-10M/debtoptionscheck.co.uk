@@ -48,7 +48,7 @@ export function rows(v: typeof DEF, ex = false): Opt[] {
       cost: `${gbp(b.fee)} fee${b.ipaTotal > 0 ? ` + up to ${gbp(b.ipaTotal)} income payments` : ''}`, length: `${b.dischargeMonths} months (income payments up to ${P.bankruptcy.ipaMaxMonths} months)`, writeOff: b.ipaTotal > 0 ? `${gbp(v.debts)} of debts, but you may have to pay up to ${gbp(b.ipaTotal)} first (money left each month, for up to ${P.bankruptcy.ipaMaxMonths / 12} years)` : gbp(v.debts), href: '/en/bankruptcy/' });
   }
   const m = r.dmp;
-  out.push({ id: 'dmp', short: 'Payment plan with your lenders', badge: Number.isFinite(m) && s > 0 && m > 120 ? 'Possible but very long' : undefined, name: 'Payment plan or debt management plan (DMP)', what: 'Repay everything at a lower monthly rate, agreed with your lenders by you or a free adviser', status: Number.isFinite(m) && s > 0 ? (m > 120 ? 'maybe' : 'open') : 'closed', why: s <= 0 ? 'Needs money left over each month' : m > 120 ? `Would take about ${Math.round(m / 12)} years${ex ? ' in this example' : ''}: ask an adviser about faster routes` : 'Informal: repays everything, interest usually frozen',
+  out.push({ id: 'dmp', short: 'Payment plan with your lenders', badge: Number.isFinite(m) && s > 0 && m > 120 ? 'Possible but very long' : undefined, name: 'Payment plan or debt management plan (DMP)', what: 'Repay everything at a lower monthly rate, agreed with your lenders by you or a free adviser', status: Number.isFinite(m) && s > 0 ? (m > 120 ? 'maybe' : 'open') : 'closed', why: s <= 0 ? 'Needs money left over each month' : m > 120 ? `Would take about ${Math.round(m / 12)} years${ex ? ' in this example' : ''}: ask an adviser about faster routes (on a low fixed income, lenders sometimes write debts off)` : 'Informal: repays everything, interest usually frozen',
     cost: 'Free with a charity', length: Number.isFinite(m) && s > 0 ? `About ${Math.round(m / 12)} years (${num(m)} months)` : 'Not possible without money left over', writeOff: 'Nothing', href: '/en/debt-management-plan/' });
   const rang: Record<string, number> = { dro: 0, dmp: 1, iva: 2, td: 2, bk: 3 };
   return out.sort((a, b) => rang[a.id] - rang[b.id]);
@@ -110,7 +110,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const result = (
     <>
       <MentionExemple lang="en" touched={touched} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
-      <Head label={ex ? `Not your result: someone with ${gbp(v.debts)} of debts` : 'Closest option for you'} value={ex ? `Example: ${best[0].toLowerCase()}${best.slice(1)}` : best} rappel={ex ? '' : undefined} sub={`${ex ? `In this example: ${bestWhy[0].toLowerCase()}${bestWhy.slice(1)}` : bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label={ex ? `Not your result: someone with ${gbp(v.debts)} of debts` : 'Closest option for you'} value={ex ? `Example: ${best[0].toLowerCase()}${best.slice(1)}` : best} rappel={ex ? '' : undefined} sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );
@@ -120,6 +120,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         <li><strong>Reminder text, email or letter, even from solicitors?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
         <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
         <li><strong>Court claim form?</strong> Reply within 14 days.</li>
+        <li><strong>Partner died?</strong> Debts only in their name are paid from what they left, not by you; joint debts are yours. Check with a free adviser before paying.</li>
         <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>
       </ul>
       {list.map((o) => (
