@@ -83,7 +83,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues, phone bills and arrears (council tax, rent, energy). Leave out student loans: no debt solution wipes them." />
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
-        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents' or housemates'). Counting it does not make them liable for your debts. Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
+        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents' or housemates'). Counting it does not make them liable for your debts. Wages, tips, benefits (Housing Benefit too), pensions (State Pension, Pension Credit), maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
         <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone, child maintenance you pay. Not debt payments. Missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO). Not sure? Add it up just below." />
       </div>
       <details className="rounded-lg border border-navy-200 px-3 py-2" data-repli>
@@ -104,6 +104,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
           <NumberField id={f('vehicle')} label="Car value today" value={v.vehicle} onChange={set('vehicle')} unit="£" max={1_000_000} help="Car on finance? Put the loan in your debts; count the car only if you own it outright." />
         </div>
       </details>
+      <p className="text-sm font-medium text-navy-700">No button to press: the result below updates as you type.</p>
     </>
   );
   const result = (
@@ -116,7 +117,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const after = (
     <div className="mt-6 grid gap-3 md:grid-cols-2" data-options>
       <ul className="md:col-span-2 list-disc space-y-1 pl-5 text-sm text-navy-900" data-priorites>
-        <li><strong>Reminder text, email or letter?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
+        <li><strong>Reminder text, email or letter, even from solicitors?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
         <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
         <li><strong>Court claim form?</strong> Reply within 14 days.</li>
         <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>

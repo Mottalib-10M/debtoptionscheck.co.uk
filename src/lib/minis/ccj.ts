@@ -17,7 +17,8 @@ export default (): MiniSpec => ({
     { id: 'cca', label: 'Is it for a card, loan, overdraft or buy now pay later?', def: 1, options: yesNo(), help: 'If yes, no 8% judgment interest is added.' },
     { id: 'inst', label: 'Judgment says pay by instalments?', def: 0, options: yesNo(), avance: true },
   ],
-  run: (v) => {
+  run: (v, touched) => {
+    const ex = !touched || !Object.keys(touched).length;
     const j = isoOf(v.year, v.month, Math.min(31, Math.max(1, Math.round(v.day))));
     const t = ccjTimeline(j);
     const i = ccjInterest(v.amount, j, BUILD_TODAY, { consumerCredit: v.cca === 1, instalments: v.inst === 1 });
@@ -27,6 +28,6 @@ export default (): MiniSpec => ({
     ];
     if (i.applies && i.days > 0) rows.push([`Interest so far (${num(i.days)} days)`, gbp(i.toDate)]);
     const past = BUILD_TODAY > t.payInFullBy;
-    return { head: [past ? 'Paid in full now: marked satisfied' : 'Pay in full by this date to have it removed', past ? 'Stays 6 years' : dateEn(t.payInFullBy)], rows, go: ['If you cannot pay: breathing space and free advice →', path('breathing-space')], note: `Proof you paid (certificate of satisfaction): ${gbp(P.ccj.certificateFee)} from the court.` };
+    return { head: [past ? 'Paid in full now: marked satisfied' : ex ? 'Example: pay in full by this date to have it removed' : 'Pay in full by this date to have it removed', past ? 'Stays 6 years' : dateEn(t.payInFullBy)], rows, go: ['If you cannot pay: breathing space and free advice →', path('breathing-space')], note: `Proof you paid (certificate of satisfaction): ${gbp(P.ccj.certificateFee)} from the court.` };
   },
 });
