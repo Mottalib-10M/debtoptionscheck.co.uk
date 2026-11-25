@@ -45,5 +45,6 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
   - Tour 8 : 7/7/8, 7/7/8, 6/6/8.
   - Tour 9 : 7/7/8, 7/6/6, 6/6/8 (corrections : commits 2f98c60 puis 6ca9e4d, qui répare une erreur de saisie à l'accueil).
   - Tour 10 : 7/7/8, 7/7/8, 6/6/7 (corrections : commit 9491914).
-- Tour 11 lancé sur la version 9491914 (npm run check à 0), captures dans scratchpad/captures-debt-t12.
+  - Tour 11 : 7/7/8, 7/7/8, 7/6/8 (corrections : commit 8b114b2).
+- Tour 12 lancé sur la version 8b114b2 (npm run check à 0), captures dans scratchpad/captures-debt-t13.
 - Étape suivante : si chaque note et chaque moyenne sont ≥ 7, copier le tour à la racine de reports/test-naif-2026-11-25/ (testeur-1..3.md, synthese.md, version.txt), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`. Sinon : corriger, relancer un tour.
