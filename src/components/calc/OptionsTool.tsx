@@ -55,7 +55,7 @@ export function rows(v: typeof DEF): Opt[] {
 }
 
 const BADGE: Record<St, string> = { open: 'Open to you', maybe: 'Possible: ask an adviser', near: 'Just over the limit', closed: 'Not for you' };
-const BADGE_EX: Record<St, string> = { open: 'Open in this example', maybe: 'Possible: ask an adviser', near: 'Just over the limit', closed: 'Not in this example' };
+const BADGE_EX: Record<St, string> = { open: 'Open in this example', maybe: 'Possible: ask an adviser', near: 'Just over the limit', closed: 'Not possible in this example' };
 
 /** Une conclusion en tête du résultat : l'option la plus proche, sinon le conseiller gratuit. */
 export function closest(list: Opt[]): [string, string] {
@@ -107,15 +107,15 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const result = (
     <>
       <MentionExemple lang="en" touched={touched} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
-      <Head label={ex ? 'Example result (not yours yet): closest option' : 'Closest option for you'} value={ex ? `Example only: ${best}` : best} rappel={ex ? '' : undefined} sub={`${ex ? 'In this example: ' : ''}${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label={ex ? `Example: someone with ${gbp(v.debts)} of debts (not you)` : 'Closest option for you'} value={best} rappel={ex ? '' : undefined} sub={`${ex ? 'In this example: ' : ''}${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );
   const after = (
     <div className="mt-6 grid gap-3 md:grid-cols-2" data-options>
       <ul className="md:col-span-2 list-disc space-y-1 pl-5 text-sm text-navy-900" data-priorites>
-        <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
         <li><strong>Reminder text, email or letter?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
+        <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
         <li><strong>Court claim form?</strong> Reply within 14 days.</li>
         <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>
       </ul>

@@ -11,7 +11,7 @@ export default (): MiniSpec => ({
     { id: 'annual', label: 'Council tax for the year', def: 2100, unit: '£', max: 100_000, help: 'On your bill, after discounts.' },
     { id: 'n', label: 'Number of instalments', def: 10, options: [{ value: '10', label: '10 (April to January)' }, { value: '12', label: '12 (April to March)' }] },
     { id: 'paid', label: 'Instalments already paid', def: 4, max: 12 },
-    { id: 'wales', label: 'Where you live', def: 0, options: [{ value: '0', label: 'England' }, { value: '1', label: 'Wales' }] },
+    { id: 'wales', label: 'Where you live', def: 0, options: [{ value: '0', label: 'England' }, { value: '1', label: 'Wales' }], help: 'In Wales? Choose Wales: no prison, and the reminder may be skipped.' },
   ],
   run: (v) => {
     const r = councilTaxLostInstalments(v.annual, v.n, v.paid);

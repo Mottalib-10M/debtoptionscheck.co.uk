@@ -10,7 +10,7 @@ export default (): MiniSpec => ({
   exemple: 'Example for £2,500 of council tax, letter received',
   inputs: [
     { id: 'debt', label: 'Debt passed to the bailiffs', def: 2500, unit: '£', max: 10_000_000, help: 'The sum on the notice of enforcement, before their fees.' },
-    { id: 'stage', label: 'What has happened so far', def: 0, options: [{ value: '0', label: 'Only a bailiff letter so far (notice of enforcement)' }, { value: '1', label: 'They have come to my home' }, { value: '2', label: 'They have taken goods to sell' }] },
+    { id: 'stage', label: 'What has happened so far', def: 0, help: 'Only a reminder from the council or a lender? There are no bailiff fees yet.', options: [{ value: '0', label: 'Only a bailiff letter so far (notice of enforcement)' }, { value: '1', label: 'They have come to my home' }, { value: '2', label: 'They have taken goods to sell' }] },
     { id: 'hc', label: 'Who instructed them', def: 0, options: [{ value: '0', label: 'Council, magistrates or county court' }, { value: '1', label: 'High Court enforcement officer (writ)' }], avance: true },
   ],
   run: (v) => {

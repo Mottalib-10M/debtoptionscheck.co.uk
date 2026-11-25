@@ -28,6 +28,6 @@ export default (): MiniSpec => ({
       ? `At this payment you would repay everything in ${Number.isFinite(dmp) ? num(dmp) : '?'} months without fees: an IVA makes no sense, look at a debt management plan.`
       : r.belowTypicalSurplus ? `Under £${P.iva.typicalMinSurplus} a month, creditors rarely accept an IVA.`
       : r.belowTypicalDebt ? `Under £${num(P.iva.typicalMinDebt)} of debts, fees take a large share: compare a DRO or a DMP first.` : undefined;
-    return { head: ['Written off at the end, if creditors accept', gbp(r.writtenOff)], rows, alert, go: r.paysInFull ? ['Debt management plan length →', path('debt-management-plan')] : undefined, note: 'Estimate: the practitioner sets the payment after checking your budget, and creditors vote on it.' };
+    return { head: ['Written off at the end, if creditors accept', gbp(r.writtenOff)], rows, alert, go: r.paysInFull ? ['Debt management plan length →', path('debt-management-plan')] : undefined, note: `Of the ${gbp(r.paidIn)} you pay, ${gbp(r.fees)} goes in fees and ${gbp(r.toCreditors)} to lenders; the other ${gbp(r.writtenOff)} of your ${gbp(v.debt)} is written off. ` + 'Estimate: the practitioner sets the payment after checking your budget, and creditors vote on it.' };
   },
 });
