@@ -15,7 +15,7 @@ import { gbp, num, nationOptions, nationOf } from '../../lib/minis/_kit';
 type St = 'open' | 'maybe' | 'near' | 'closed';
 interface Opt { id: string; name: string; short: string; badge?: string; what: string; status: St; why: string; cost: string; length: string; writeOff: string; href: string }
 
-const DEF = { nation: 0, debts: 18000, income: 1650, spending: 1560, own: 0, assets: 200, vehicle: 1200, home: 160000, secured: 120000 };
+const DEF = { nation: 0, debts: 18000, income: 1650, spending: 1560, own: 0, assets: 0, vehicle: 0, home: 160000, secured: 120000 };
 
 export function rows(v: typeof DEF): Opt[] {
   const n: Nation = nationOf(v.nation);
@@ -25,7 +25,7 @@ export function rows(v: typeof DEF): Opt[] {
   if (n === 'ew') {
     const f = r.dro.failed.map((c) => c.key);
     const near = !r.dro.eligible && f.length === 1 && f[0] === 'surplus' && s - P.dro.maxSurplusMonthly <= 50;
-    out.push({ id: 'dro', short: 'Debt relief order', name: 'Debt relief order (DRO)', what: `Debts wiped after ${P.dro.lengthMonths} months, no fee`, status: r.dro.eligible ? 'open' : near ? 'near' : 'closed',
+    out.push({ id: 'dro', short: 'Debt relief order', name: 'Debt relief order (DRO)', what: `${r.dro.eligible ? 'Debts' : 'If you qualify: debts'} wiped after ${P.dro.lengthMonths} months, no fee`, status: r.dro.eligible ? 'open' : near ? 'near' : 'closed',
       why: r.dro.eligible ? 'Every limit is met' : f.length === 1 && f[0] === 'surplus' ? `Not for you yet: ${gbp(s - P.dro.maxSurplusMonthly)} a month over the ${gbp(P.dro.maxSurplusMonthly)} limit for money left over. An adviser can check your budget: small changes can open this free route` : `Over the limit on: ${f.map((k) => ({ debts: 'debts', surplus: 'money left over', assets: 'savings, valuables or home equity', vehicle: 'car value', nation: 'where you live', residence: 'residence', repeat: 'previous DRO', other: 'other procedure' }[k])).join(', ')}`,
       cost: 'No fee', length: `${P.dro.lengthMonths} months`, writeOff: r.dro.eligible ? gbp(v.debts) : near ? `${gbp(v.debts)} if you get under the limit` : 'Nothing', href: '/en/debt-relief-order/' });
   }
@@ -78,16 +78,16 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues and arrears (council tax, rent, energy)." />
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
-        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, travel, phone. Not payments on cards, loans or buy now pay later. List every real cost (childcare too): missing costs can wrongly put you over the £75 DRO limit." />
+        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, travel, phone. Not payments on cards, loans or buy now pay later. List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
         <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Owners: a DRO is usually closed if the home is worth more than the mortgage." />
         {v.own === 1 && <NumberField id={f('home')} label="Home value today" value={v.home} onChange={set('home')} unit="£" max={10_000_000} />}
         {v.own === 1 && <NumberField id={f('secured')} label="Mortgage and secured loans left" value={v.secured} onChange={set('secured')} unit="£" max={10_000_000} />}
       </div>
       <details className="rounded-lg border border-navy-200 px-3 py-2" data-repli>
-        <summary className="cursor-pointer text-sm font-medium text-navy-700">{Object.keys(touched).length && !touched.assets && !touched.vehicle ? 'Still using example values, tap to check' : 'What you own (optional, example values already filled in)'}: savings {gbp(v.assets)} · car {gbp(v.vehicle)}</summary>
+        <summary className="cursor-pointer text-sm font-medium text-navy-700">Savings, valuables and car (optional, tap to add): savings {gbp(v.assets)} · car {gbp(v.vehicle)}</summary>
         <div className="mt-3 grid gap-5 sm:grid-cols-2">
           <NumberField id={f('assets')} label="Savings and valuables" value={v.assets} onChange={set('assets')} unit="£" max={10_000_000} />
-          <NumberField id={f('vehicle')} label="Car value today" value={v.vehicle} onChange={set('vehicle')} unit="£" max={1_000_000} />
+          <NumberField id={f('vehicle')} label="Car value today" value={v.vehicle} onChange={set('vehicle')} unit="£" max={1_000_000} help="Car on finance? Put the loan in your debts; count the car only if you own it outright." />
         </div>
       </details>
     </>
@@ -95,13 +95,13 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const result = (
     <>
       <MentionExemple lang="en" touched={touched} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
-      <Head label={ex ? 'Example result (not yours yet): closest option' : 'Closest option for you'} value={best} rappel={ex ? '' : undefined} sub={`${ex ? 'In this example: ' : ''}${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label={ex ? 'Example result (not yours yet): closest option' : 'Closest option for you'} value={ex ? `Example only: ${best}` : best} rappel={ex ? '' : undefined} sub={`${ex ? 'In this example: ' : ''}${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );
   const after = (
     <div className="mt-6 grid gap-3 md:grid-cols-2" data-options>
-      <p className="md:col-span-2 text-sm text-navy-900"><strong>Pay these first:</strong> rent or mortgage, council tax, energy and court fines. <strong>Got a court claim form?</strong> Reply within 14 days. <strong>Texts or letters from a lender or debt collector</strong> are not bailiffs: for cards, loans, overdrafts and buy now pay later, bailiffs can only come after a court judgment you have not paid. <strong>Being chased?</strong> A breathing space is a free 60-day pause on most chasing and interest, applied for by a free adviser: <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a> · <a className="underline" href="/en/breathing-space/">breathing space (pauses action for 60 days)</a>.</p>
+      <p className="md:col-span-2 text-sm text-navy-900"><strong>Pay these first:</strong> rent or mortgage, council tax, energy and court fines (old arrears can still go into a DRO or IVA). <strong>Got a court claim form?</strong> Reply within 14 days. <strong>Texts or letters from a lender or debt collector</strong> are not bailiffs: for cards, loans, overdrafts and buy now pay later, bailiffs can only come after a court judgment you have not paid. <strong>Being chased?</strong> A breathing space is a free 60-day pause on most chasing and interest, applied for by a free adviser: <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a> · <a className="underline" href="/en/breathing-space/">breathing space (pauses action for 60 days)</a>.</p>
       {list.map((o) => (
         <a key={o.id} href={o.href} className="block rounded-lg border border-navy-200 p-4 no-underline hover:border-accent-300 hover:bg-accent-50">
           <span className="flex items-baseline justify-between gap-3"><span className="font-semibold text-navy-900">{o.name}</span><span className={`shrink-0 rounded border px-2 py-0.5 text-xs font-semibold ${BADGE_CLS[o.status]}`}>{o.badge ?? BADGE[o.status]}</span></span>

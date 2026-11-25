@@ -35,3 +35,8 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
 3. Le libellé de trame « Show the whole paragraph » (libelles-trame.ts) est lu comme « il y a peu de texte » ; « Read more » serait plus clair.
 4. La ligne de rappel du chiffre clé (Shell, kit.tsx) affichait le chiffre d'exemple avant toute saisie. Corrigé dans ce site seulement : la ligne est masquée quand `rappel` est vide.
 5. Le site a été copié depuis notdienstpreise.de ; tout ce qui était spécifique au DE a été réécrit.
+
+## État du test naïf (mis à jour en cours de tour)
+- Tours 1 à 5 : reports/test-naif-2026-11-25/tourN/ (rapports et synthèses). Tour 4 : 7/7/8, 7/6/7, 6/6/8. Tour 5 : 7/6/8, 7/7/8, 7/6/7.
+- Tour 6 lancé sur la version d7686e9 (corrections du tour 5), captures dans scratchpad/captures-debt-t7.
+- Étape suivante : copier les rapports du tour 6 à la racine de reports/test-naif-2026-11-25/, avec synthese.md et version.txt (d7686e9), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`.
