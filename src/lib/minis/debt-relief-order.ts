@@ -6,10 +6,10 @@ import { gbp, nationOptions, nationOf, path, yesNo } from './_kit';
 export default (): MiniSpec => ({
   title: 'Debt relief order eligibility check',
   cta: 'If not, see the other debt solutions',
-  exemple: 'Example for £12,000 of debts, £40 a month left over and an old car',
+  exemple: 'Example for £12,000 of debts, £60 a month left over and an old car',
   inputs: [
     { id: 'debts', label: 'Total debts', def: 12000, unit: '£', max: 5_000_000, help: 'Count everything except fines, student loans and child maintenance.' },
-    { id: 'surplus', label: 'Money left each month after essential bills', def: 40, unit: '£', max: 100_000, help: 'Income minus rent, bills, food, travel. Can be zero.' },
+    { id: 'surplus', label: 'Money left each month after essential bills', def: 60, unit: '£', max: 100_000, help: 'Income minus rent, bills, food, travel. Can be zero.' },
     { id: 'assets', label: 'Savings and valuables', def: 300, unit: '£', max: 5_000_000, help: 'Cash, savings, items you could sell. Own your home? Add its value minus the mortgage. Not ordinary furniture.' },
     { id: 'vehicle', label: 'Value of your car, if any', def: 1500, unit: '£', max: 1_000_000, help: 'What it would sell for today. 0 if none.' },
     { id: 'nation', label: 'Where you live', def: 0, options: nationOptions(), avance: true },

@@ -35,7 +35,7 @@ export function rows(v: typeof DEF, ex = false): Opt[] {
     const iva = r.iva;
     out.push({ id: 'iva', short: 'IVA', name: 'IVA (individual voluntary arrangement)', what: `A ${P.iva.standardMonths / 12}-year legal deal with lenders, the rest wiped`, status: s <= 0 || iva.paysInFull || iva.belowTypicalSurplus ? 'closed' : iva.belowTypicalDebt ? 'maybe' : 'open',
       why: s <= 0 ? 'Needs money left over each month' : iva.paysInFull ? 'You could repay in full: no write-off' : iva.belowTypicalSurplus ? `Lenders rarely accept under ${gbp(P.iva.typicalMinSurplus)} a month, and fees of about ${gbp(iva.fees)} would take most of your payments` : iva.belowTypicalDebt ? `Fees weigh heavily under ${gbp(P.iva.typicalMinDebt)}` : 'Budget and debt fit a standard IVA',
-      cost: `About ${gbp(iva.fees)} of fees on these figures (from payments)`, length: `${iva.months} months`, writeOff: s <= 0 ? 'Nothing' : iva.paysInFull ? 'Nothing: you could repay in full' : iva.belowTypicalSurplus ? `Nothing (not possible with ${gbp(s)} a month)` : gbp(iva.writtenOff), href: '/en/iva/' });
+      cost: `About ${gbp(iva.fees)} of fees here (lower on small payments; around ${gbp(P.iva.averageFees)} on average)`, length: `${iva.months} months`, writeOff: s <= 0 ? 'Nothing' : iva.paysInFull ? 'Nothing: you could repay in full' : iva.belowTypicalSurplus ? `Nothing (not possible with ${gbp(s)} a month)` : gbp(iva.writtenOff), href: '/en/iva/' });
   } else {
     const td = r.trustDeed;
     out.push({ id: 'td', short: 'Protected trust deed', name: 'Protected trust deed', what: `Scotland: ${P.trustDeed.paymentMonths / 12} years of payments, the rest wiped`, status: !td.eligible || s <= 0 ? 'closed' : td.writtenOff > 0 ? 'open' : 'closed',
@@ -81,10 +81,10 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
     <>
       <MentionExemple lang="en" touched={touched} modifiables={8} suppose="These are example figures, not yours" />
       <div className="grid gap-5 sm:grid-cols-2">
-        <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues, phone bills and arrears (council tax, rent, energy). Leave out student loans: no debt solution wipes them." />
+        <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues, phone bills, arrears. Not student loans: nothing wipes them." />
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
-        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents' or housemates'). Counting it does not make them liable for your debts. Wages, tips, benefits (Housing Benefit too), pensions (State Pension, Pension Credit), maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
-        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone, child maintenance you pay. Not debt payments. Missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO). Not sure? Add it up just below." />
+        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours and a partner's (not parents' or housemates'): wages, benefits, pensions. A partner does not become liable. Self-employed: average take-home over 3 months." />
+        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent, council tax, energy, food, childcare, travel, phone, child maintenance you pay. Not debt payments. Not sure? Add it up just below." />
       </div>
       <details className="rounded-lg border border-navy-200 px-3 py-2" data-repli>
         <summary className="cursor-pointer text-sm font-medium text-navy-700">Not sure of your spending? Tap to add up your bills one by one</summary>
@@ -110,7 +110,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const result = (
     <>
       <MentionExemple lang="en" touched={touched} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
-      <Head label={ex ? `Example only, not your result: someone with ${gbp(v.debts)} of debts` : 'Closest option for you'} value={best} rappel={ex ? '' : undefined} sub={`${ex ? 'In this example: ' : ''}${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label={ex ? `Not your result: someone with ${gbp(v.debts)} of debts` : 'Closest option for you'} value={ex ? `Example: ${best[0].toLowerCase()}${best.slice(1)}` : best} rappel={ex ? '' : undefined} sub={`${ex ? 'In this example: ' : ''}${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );
