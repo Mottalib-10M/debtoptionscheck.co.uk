@@ -37,6 +37,9 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
 5. Le site a été copié depuis notdienstpreise.de ; tout ce qui était spécifique au DE a été réécrit.
 
 ## État du test naïf (mis à jour en cours de tour)
-- Tours 1 à 5 : reports/test-naif-2026-11-25/tourN/ (rapports et synthèses). Tour 4 : 7/7/8, 7/6/7, 6/6/8. Tour 5 : 7/6/8, 7/7/8, 7/6/7.
-- Tour 6 lancé sur la version d7686e9 (corrections du tour 5), captures dans scratchpad/captures-debt-t7.
-- Étape suivante : copier les rapports du tour 6 à la racine de reports/test-naif-2026-11-25/, avec synthese.md et version.txt (d7686e9), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`.
+- Tours 1 à 6 : reports/test-naif-2026-11-25/tourN/ (rapports et synthèses).
+  - Tour 4 : 7/7/8, 7/6/7, 6/6/8.
+  - Tour 5 : 7/6/8, 7/7/8, 7/6/7.
+  - Tour 6 : 7/7/8, 7/7/8, 6/6/8.
+- Tour 7 lancé sur la version dafcb04 (corrections du tour 6), captures dans scratchpad/captures-debt-t8.
+- Étape suivante : copier les rapports du tour 7 à la racine de reports/test-naif-2026-11-25/, avec synthese.md et version.txt (dafcb04), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`.

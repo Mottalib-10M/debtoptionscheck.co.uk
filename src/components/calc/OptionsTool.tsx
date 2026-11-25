@@ -15,6 +15,8 @@ import { gbp, num, nationOptions, nationOf } from '../../lib/minis/_kit';
 type St = 'open' | 'maybe' | 'near' | 'closed';
 interface Opt { id: string; name: string; short: string; badge?: string; what: string; status: St; why: string; cost: string; length: string; writeOff: string; href: string }
 
+const LIGNES: Array<[string, string]> = [['rent', 'Rent or mortgage'], ['ctax', 'Council tax'], ['energy', 'Energy and water'], ['food', 'Food and household'], ['travel', 'Travel and phone'], ['other', 'Childcare and other essentials']];
+
 const DEF = { nation: 0, debts: 18000, income: 1650, spending: 1560, own: 0, assets: 0, vehicle: 0, home: 160000, secured: 120000 };
 
 export function rows(v: typeof DEF): Opt[] {
@@ -33,7 +35,7 @@ export function rows(v: typeof DEF): Opt[] {
     const iva = r.iva;
     out.push({ id: 'iva', short: 'IVA', name: 'IVA (individual voluntary arrangement)', what: `A ${P.iva.standardMonths / 12}-year legal deal with lenders, the rest wiped`, status: s <= 0 || iva.paysInFull || iva.belowTypicalSurplus ? 'closed' : iva.belowTypicalDebt ? 'maybe' : 'open',
       why: s <= 0 ? 'Needs money left over each month' : iva.paysInFull ? 'You could repay in full: no write-off' : iva.belowTypicalSurplus ? `Lenders rarely accept under ${gbp(P.iva.typicalMinSurplus)} a month, and fees of about ${gbp(iva.fees)} would take most of your payments` : iva.belowTypicalDebt ? `Fees weigh heavily under ${gbp(P.iva.typicalMinDebt)}` : 'Budget and debt fit a standard IVA',
-      cost: `About ${gbp(iva.fees)} of fees (from payments)`, length: `${iva.months} months`, writeOff: s <= 0 ? 'Nothing' : iva.paysInFull ? 'Nothing: you could repay in full' : iva.belowTypicalSurplus ? 'Not worked out: too little left each month' : gbp(iva.writtenOff), href: '/en/iva/' });
+      cost: `About ${gbp(iva.fees)} of fees (from payments)`, length: `${iva.months} months`, writeOff: s <= 0 ? 'Nothing' : iva.paysInFull ? 'Nothing: you could repay in full' : iva.belowTypicalSurplus ? 'Too little left each month for an IVA' : gbp(iva.writtenOff), href: '/en/iva/' });
   } else {
     const td = r.trustDeed;
     out.push({ id: 'td', short: 'Protected trust deed', name: 'Protected trust deed', what: `Scotland: ${P.trustDeed.paymentMonths / 12} years of payments, the rest wiped`, status: !td.eligible || s <= 0 ? 'closed' : td.writtenOff > 0 ? 'open' : 'closed',
@@ -42,8 +44,8 @@ export function rows(v: typeof DEF): Opt[] {
   }
   if (n === 'ew') {
     const b = r.bankruptcy;
-    out.push({ id: 'bk', short: 'Bankruptcy', name: 'Bankruptcy', what: 'Most debts wiped; what you own of value can be sold', status: 'maybe', why: b.homeAtRisk ? `A serious step: home equity over ${gbp(P.bankruptcy.homeEquityThreshold)} is at risk` : 'A serious step, usually when nothing else works. Things of value can be sold (a modest car needed for work is usually kept); a few jobs are restricted',
-      cost: `${gbp(b.fee)} fee${b.ipaTotal > 0 ? ` + up to ${gbp(b.ipaTotal)} income payments` : ''}`, length: `${b.dischargeMonths} months (income payments up to ${P.bankruptcy.ipaMaxMonths} months)`, writeOff: b.ipaTotal > 0 ? `${gbp(v.debts)} of debts, but you may have to pay up to ${gbp(b.ipaTotal)} from your income over ${P.bankruptcy.ipaMaxMonths / 12} years first` : gbp(v.debts), href: '/en/bankruptcy/' });
+    out.push({ id: 'bk', short: 'Bankruptcy', badge: v.debts < 5000 ? 'Last resort: rarely needed for small debts' : undefined, name: 'Bankruptcy', what: 'Most debts wiped; what you own of value can be sold', status: 'maybe', why: b.homeAtRisk ? `A serious step: home equity over ${gbp(P.bankruptcy.homeEquityThreshold)} is at risk` : 'A serious step, usually when nothing else works. Things of value can be sold (a modest car needed for work is usually kept); a few jobs are restricted',
+      cost: `${gbp(b.fee)} fee${b.ipaTotal > 0 ? ` + up to ${gbp(b.ipaTotal)} income payments` : ''}`, length: `${b.dischargeMonths} months (income payments up to ${P.bankruptcy.ipaMaxMonths} months)`, writeOff: b.ipaTotal > 0 ? `${gbp(v.debts)} of debts, but you may have to pay up to ${gbp(b.ipaTotal)} first (money left each month, for up to ${P.bankruptcy.ipaMaxMonths / 12} years)` : gbp(v.debts), href: '/en/bankruptcy/' });
   }
   const m = r.dmp;
   out.push({ id: 'dmp', short: 'Debt management plan', badge: Number.isFinite(m) && s > 0 && m > 120 ? 'Possible but very long' : undefined, name: 'Debt management plan (DMP)', what: 'Repay everything at a lower monthly rate', status: Number.isFinite(m) && s > 0 ? (m > 120 ? 'maybe' : 'open') : 'closed', why: s <= 0 ? 'Needs money left over each month' : m > 120 ? `Would take about ${Math.round(m / 12)} years: ask an adviser about faster routes` : 'Informal: repays everything, interest usually frozen',
@@ -53,12 +55,13 @@ export function rows(v: typeof DEF): Opt[] {
 }
 
 const BADGE: Record<St, string> = { open: 'Open to you', maybe: 'Possible: ask an adviser', near: 'Just over the limit', closed: 'Not for you' };
+const BADGE_EX: Record<St, string> = { open: 'Open in this example', maybe: 'Possible: ask an adviser', near: 'Just over the limit', closed: 'Not in this example' };
 
 /** Une conclusion en tête du résultat : l'option la plus proche, sinon le conseiller gratuit. */
 export function closest(list: Opt[]): [string, string] {
   const o = list.find((x) => x.status === 'open') ?? list.find((x) => x.status === 'near');
   if (!o) return ['A free adviser', 'Your figures fit no route neatly: an adviser can look at every option with you.'];
-  return o.status === 'near' ? [`${o.short}: just over the limit`, o.why.replace('Not for you yet: ', '').replace('. An adviser can check your budget: small changes can open this free route', '. A free adviser can check if your budget brings you under it')] : [o.short, o.why];
+  return o.status === 'near' ? [`${o.short}, just over the limit`, o.why.replace('Not for you yet: ', '').replace('. An adviser can check your budget: small changes can open this free route', '. A free adviser can check if your budget brings you under it')] : [o.short, o.why];
 }
 const BADGE_CLS: Record<St, string> = { open: 'border-green-700 text-green-800', maybe: 'border-amber-700 text-amber-900', near: 'border-amber-700 text-amber-900', closed: 'border-navy-400 text-navy-700' };
 
@@ -66,6 +69,9 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const [v, setV] = useState(DEF);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const set = (k: keyof typeof DEF) => (x: number) => { setV((o) => ({ ...o, [k]: x })); setTouched((o) => ({ ...o, [k]: true })); };
+  const [lignes, setLignes] = useState<Record<string, number>>({});
+  // Le total des lignes remplace « Essential spending » dès qu'une ligne est saisie.
+  const ligne = (k: string) => (x: number) => { const n = { ...lignes, [k]: x }; setLignes(n); set('spending')(Object.values(n).reduce((a, b) => a + b, 0)); };
   const list = useMemo(() => rows(v), [v]);
   const surplus = v.income - v.spending;
   const [best, bestWhy] = closest(list);
@@ -77,8 +83,14 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues and arrears (council tax, rent, energy)." />
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
-        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
-        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, travel, phone. Not payments on cards, loans or buy now pay later. List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
+        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents'). Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
+        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone. Not debt payments (cards, loans, buy now pay later). List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
+        <details className="rounded-lg border border-navy-200 px-3 py-2 sm:col-span-2" data-repli>
+          <summary className="cursor-pointer text-sm font-medium text-navy-700">Not sure of your spending? Add it up line by line</summary>
+          <div className="mt-3 grid gap-5 sm:grid-cols-2">
+            {LIGNES.map(([k, l]) => <NumberField key={k} id={f(k)} label={l} value={lignes[k] ?? 0} onChange={ligne(k)} unit="£" max={100_000} />)}
+          </div>
+        </details>
         <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Owners: a DRO is usually closed if the home is worth more than the mortgage." />
         {v.own === 1 && <NumberField id={f('home')} label="Home value today" value={v.home} onChange={set('home')} unit="£" max={10_000_000} />}
         {v.own === 1 && <NumberField id={f('secured')} label="Mortgage and secured loans left" value={v.secured} onChange={set('secured')} unit="£" max={10_000_000} />}
@@ -101,10 +113,15 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   );
   const after = (
     <div className="mt-6 grid gap-3 md:grid-cols-2" data-options>
-      <p className="md:col-span-2 text-sm text-navy-900"><strong>Pay these first:</strong> rent or mortgage, council tax, energy and court fines (old arrears can still go into a DRO or IVA). <strong>Got a court claim form?</strong> Reply within 14 days. <strong>Texts or letters from a lender or debt collector</strong> are not bailiffs: for cards, loans, overdrafts and buy now pay later, bailiffs can only come after a court judgment you have not paid. <strong>Being chased?</strong> A breathing space is a free 60-day pause on most chasing and interest, applied for by a free adviser: <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a> · <a className="underline" href="/en/breathing-space/">breathing space (pauses action for 60 days)</a>.</p>
+      <ul className="md:col-span-2 list-disc space-y-1 pl-5 text-sm text-navy-900" data-priorites>
+        <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
+        <li><strong>Reminder text, email or letter?</strong> It is not bailiffs. Reply, ask for a payment plan or talk to a free adviser.</li>
+        <li><strong>Court claim form?</strong> Reply within 14 days.</li>
+        <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>
+      </ul>
       {list.map((o) => (
         <a key={o.id} href={o.href} className="block rounded-lg border border-navy-200 p-4 no-underline hover:border-accent-300 hover:bg-accent-50">
-          <span className="flex items-baseline justify-between gap-3"><span className="font-semibold text-navy-900">{o.name}</span><span className={`shrink-0 rounded border px-2 py-0.5 text-xs font-semibold ${BADGE_CLS[o.status]}`}>{o.badge ?? BADGE[o.status]}</span></span>
+          <span className="flex items-baseline justify-between gap-3"><span className="font-semibold text-navy-900">{o.name}</span><span className={`shrink-0 rounded border px-2 py-0.5 text-xs font-semibold ${BADGE_CLS[o.status]}`}>{o.badge ?? (ex ? BADGE_EX : BADGE)[o.status]}</span></span>
           <span className="mt-1 block text-sm text-navy-800">{o.why}</span>
           <span className="mt-1 block text-sm text-navy-700">{o.what}</span>
           <span className="mt-2 block text-sm text-navy-800">Cost: {o.cost} · Length: {o.length}</span>
