@@ -19,3 +19,9 @@ describe('home options checker', () => {
     expect(closest(rows(v, false))[1].startsWith('£15')).toBe(true);
   });
 });
+
+import bailiffs from '../src/lib/minis/bailiffs';
+it('bailiffs: collector-only stage shows no bailiff fees', () => {
+  const r = bailiffs().run({ debt: 2500, stage: 3, hc: 0 } as never, {} as never);
+  expect(r.head[1]).toBe('£0.00');
+});

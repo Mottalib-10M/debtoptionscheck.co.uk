@@ -40,7 +40,7 @@ ${h.table(['Solution', 'Who it suits', 'Cost', 'Length', 'Writes off'], [
 <p>Be honest and complete. Leaving out spending makes the surplus look bigger than it is, which leads to payments you cannot keep. Including unrealistic spending can lead to a rejected application. If your income changes from month to month, use an average of the last three months.</p>
 <h2>Step 2: separate priority and other debts</h2>
 <p>Some creditors have stronger powers and must be dealt with first, whatever solution you choose. They are called priority debts.</p>
-<ul><li>Rent and mortgage arrears: you could lose your home.</li><li>${h.a('council-tax-arrears', 'Council tax')}: ${h.a('bailiffs', 'bailiffs')}, deductions from wages or benefits and, in England only (not Wales), rarely prison.</li><li>Energy arrears: a prepayment meter.</li><li>Court fines, child maintenance, TV licence and tax arrears.</li></ul>
+<ul><li>Rent and mortgage arrears: you could lose your home.</li><li>${h.a('council-tax-arrears', 'Council tax')}: ${h.a('bailiffs', 'bailiffs')}, deductions from wages or benefits and, in England only (not Wales) and very rarely, prison for someone who refuses to pay when they can.</li><li>Energy arrears: a prepayment meter.</li><li>Court fines, child maintenance, TV licence and tax arrears.</li></ul>
 <p>Cards, loans, overdrafts, catalogues, buy now pay later, phone bills and most money owed to friends or family are non-priority debts. Creditors can sue for them and get a ${h.a('ccj', 'county court judgment')}, but cannot cut off a service or evict you.</p>
 <h2>Step 3: see which solutions are open</h2>
 <p>The checker above applies the official limits to your figures. Three typical cases, worked out with the same engine, show how the answer changes.</p>
