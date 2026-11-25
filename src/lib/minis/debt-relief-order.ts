@@ -10,7 +10,7 @@ export default (): MiniSpec => ({
   inputs: [
     { id: 'debts', label: 'Total debts', def: 12000, unit: '£', max: 5_000_000, help: 'Count everything except fines, student loans and child maintenance.' },
     { id: 'surplus', label: 'Money left each month after essential bills', def: 40, unit: '£', max: 100_000, help: 'Income minus rent, bills, food, travel. Can be zero.' },
-    { id: 'assets', label: 'Savings and valuables', def: 300, unit: '£', max: 5_000_000, help: 'Cash, savings, items you could sell. Not ordinary furniture.' },
+    { id: 'assets', label: 'Savings and valuables', def: 300, unit: '£', max: 5_000_000, help: 'Cash, savings, items you could sell. Own your home? Add its value minus the mortgage. Not ordinary furniture.' },
     { id: 'vehicle', label: 'Value of your car, if any', def: 1500, unit: '£', max: 1_000_000, help: 'What it would sell for today. 0 if none.' },
     { id: 'nation', label: 'Where you live', def: 0, options: nationOptions(), avance: true },
     { id: 'repeat', label: 'Had a DRO in the last 6 years', def: 0, options: yesNo(), avance: true },

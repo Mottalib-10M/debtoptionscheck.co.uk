@@ -26,7 +26,7 @@ ${h.table(['What', 'Date'], [['Pay in full by (removed from the register)', h.da
 <h2>When interest runs</h2>
 ${h.table(['Judgment', 'Interest'], [
   [`Under ${h.gbp(C.interestMin)}`, 'None'],
-  [`${h.gbp(C.interestMin)} or more, regulated loan, card or overdraft`, 'None (consumer credit)'],
+  [`${h.gbp(C.interestMin)} or more, regulated loan, card, overdraft or buy now pay later`, 'None (consumer credit)'],
   [`${h.gbp(C.interestMin)} or more, other debt (e.g. unpaid invoice, rent)`, '8% a year from the judgment'],
   ['Any judgment paid by instalments that are kept up', 'None on instalments not yet due'],
 ], 'County Courts (Interest on Judgment Debts) Order 1991', ['l', 'l'])}

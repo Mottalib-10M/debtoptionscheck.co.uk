@@ -1,0 +1,37 @@
+# Rapport de construction : debtoptionscheck.co.uk (dettes au Royaume-Uni, en anglais), 2026-11-25
+
+## Domaines
+- **Préféré : debtoptionscheck.co.uk**
+- Autres : drocheck.co.uk, debtwriteoffcheck.co.uk (détail et vérifications : reports/DOMAINES.md)
+
+## Pages
+17 pages indexables : l'accueil (vérificateur des options), 14 pages-outils (DRO, IVA, DMP, faillite, trust deed, breathing space, debt write-off, CCJ, huissiers, DEA, attachment of earnings, charging order, council tax, prescription), la méthode et « à propos ». S'y ajoutent les pages noindex (contact, ligne éditoriale, confidentialité, mentions, cookies, widget) et l'embed.
+
+## `npm run check` : sortie 0 (commit local 1d33300)
+- 84 tests vitest ;
+- 17 pages indexables, 0 à corriger (SEO) ;
+- 0 paire trop proche, 0 FAQ recyclée ;
+- 0 lien mort ;
+- 30 sources, dont 1 bloquée aux robots (moneyhelper, 403 : à vérifier à la main) ;
+- contraste 0, nombres 0, saisie 0 (14 pages à calculateur), hreflang 0, premier écran 0 (15 pages à simulateur) ;
+- layout 0 (17 pages × 4 largeurs), cookies 0, motcle 0 ;
+- portefeuille : aucun lien vers un site du portefeuille ; site le plus proche : probatepoa.com (36 % de blocs).
+
+## Testeurs naïfs
+Voir la section « Dernier tour » plus bas, et reports/test-naif-2026-11-25/ (tours 1 à 4 dans les sous-dossiers, dernier tour à la racine).
+
+## Volume page par page
+Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-24 (reports/volumes-pages.tsv) : `check-volumes-pages` donne 203 334 recherches/mois sur 13 requêtes.
+
+## Reste à faire avant la mise en ligne (l'éditeur)
+- Refaire le SERP dans Chrome géolocalisé au Royaume-Uni.
+- Acheter le domaine, puis déployer, configurer le DNS, créer le dépôt GitHub, ouvrir la Search Console.
+- Copier l'icône dans `_trame/icones-propres/` et `icones-drapeau.txt` (public/favicon.svg) : pas fait, réservé à l'éditeur.
+- Vérifier à la main le lien moneyhelper.org.uk, qui renvoie 403 aux scripts.
+
+## Défauts de trame constatés
+1. `check-test-naif.py` lit le `git diff` du dépôt parent ~/Documents/GitHub quand le site n'a pas son propre dépôt. J'ai fait un `git init` local, comme l'indique l'ajout au brief.
+2. Le verrou Playwright est devenu un fichier (`lockf`) alors que `avec-verrou-playwright.sh` utilise `mkdir` : le script attend sans fin. J'ai contourné avec `lockf -k` sur le même fichier.
+3. Le libellé de trame « Show the whole paragraph » (libelles-trame.ts) est lu comme « il y a peu de texte » ; « Read more » serait plus clair.
+4. La ligne de rappel du chiffre clé (Shell, kit.tsx) affichait le chiffre d'exemple avant toute saisie. Corrigé dans ce site seulement : la ligne est masquée quand `rappel` est vide.
+5. Le site a été copié depuis notdienstpreise.de ; tout ce qui était spécifique au DE a été réécrit.

@@ -10,7 +10,7 @@ export default (): MiniSpec => ({
   exemple: 'Example for £2,500 of council tax, letter received',
   inputs: [
     { id: 'debt', label: 'Debt passed to the bailiffs', def: 2500, unit: '£', max: 10_000_000, help: 'The sum on the notice of enforcement, before their fees.' },
-    { id: 'stage', label: 'What has happened so far', def: 0, options: [{ value: '0', label: 'I have only had a letter' }, { value: '1', label: 'They have come to my home' }, { value: '2', label: 'They have taken goods to sell' }] },
+    { id: 'stage', label: 'What has happened so far', def: 0, options: [{ value: '0', label: 'Only a bailiff letter so far (notice of enforcement)' }, { value: '1', label: 'They have come to my home' }, { value: '2', label: 'They have taken goods to sell' }] },
     { id: 'hc', label: 'Who instructed them', def: 0, options: [{ value: '0', label: 'Council, magistrates or county court' }, { value: '1', label: 'High Court enforcement officer (writ)' }], avance: true },
   ],
   run: (v) => {
@@ -21,7 +21,7 @@ export default (): MiniSpec => ({
     const rows: Array<[string, string]> = r.lines.map((l) => [LABEL[l.key], l.pct > 0 ? `${gbp(l.fixed, 2)} + ${gbp(l.pct, 2)} (7.5% of the debt above ${gbp(th0)})` : gbp(l.fixed, 2)]);
     rows.push(['Total to pay (debt + fees)', gbp(r.total, 2)]);
     const th = hc ? P.tcg.highCourt.threshold : P.tcg.general.threshold;
-    return { head: ['Bailiff fees they may add', gbp(r.fees, 2)], rows, alert: stage === 'compliance' ? `Check this against your letter. Agree a plan or get free advice now: a visit would add ${gbp(hc ? P.tcg.highCourt.firstEnforcement : P.tcg.general.enforcement)} or more. A breathing space pauses bailiffs for ${P.breathing.standardDays} days. Over 65, ill or disabled? Tell the bailiff firm and the creditor in writing.` : `Over 65, ill or disabled? Tell the bailiff firm in writing. A breathing space, arranged by a free adviser, pauses bailiffs for ${P.breathing.standardDays} days.`,
+    return { head: ['Bailiff fees they may add', gbp(r.fees, 2)], rows, alert: stage === 'compliance' ? `Check this against your letter. Agree a plan or get free advice now: a visit would add ${gbp(hc ? P.tcg.highCourt.firstEnforcement : P.tcg.general.enforcement)} or more. A breathing space pauses bailiffs for ${P.breathing.standardDays} days. Young children, pregnant, ill, disabled or over 65? Tell the bailiff firm and the creditor in writing.` : `Young children, pregnant, ill, disabled or over 65? Tell the bailiff firm in writing. A breathing space, arranged by a free adviser, pauses bailiffs for ${P.breathing.standardDays} days.`,
       go: ['Breathing space: pause bailiffs →', '/en/breathing-space/'], note: stage === 'compliance' ? `At the letter stage the fee is a flat ${gbp(P.tcg.general.compliance)}. Old letters may show ${gbp(P.tcg.before2026.compliance)}: the fee changed on ${dateEn(P.tcg.effectiveFrom)}.` : `The 7.5% applies only to the part of the debt above ${gbp(th)}${hc ? ' (High Court table)' : ''}. Old letters may still show ${gbp(P.tcg.before2026.compliance)} and ${gbp(P.tcg.before2026.enforcement)}: the fees changed on ${dateEn(P.tcg.effectiveFrom)}.` };
   },
 });
