@@ -30,7 +30,7 @@ export const HOME: Home = {
 <p>Each solution was created for a different situation. They are not ranked by quality: a debt relief order is not a lesser version of an IVA, and bankruptcy is not always the last resort. The table puts the main limits side by side. Every figure is read from the official text cited on the matching page, and changes there are reflected here.</p>
 ${h.table(['Solution', 'Who it suits', 'Cost', 'Length', 'Writes off'], [
   [h.a('debt-relief-order', 'Debt relief order'), `Debts up to ${h.gbp(D.maxDebt)}, ${h.gbp(D.maxSurplusMonthly)} or less spare, few assets`, 'No fee', `${D.lengthMonths} months`, 'All included debts'],
-  [h.a('iva', 'IVA'), 'Regular surplus, debts too large to repay soon', `Fees, around ${h.gbp(I.averageFees)}, from payments`, `${I.standardMonths} months`, 'What is left at the end'],
+  [h.a('iva', 'IVA'), 'Regular surplus, debts too large to repay soon', `Fees, around ${h.gbp(I.averageFees)} on average (less on small payments), from payments`, `${I.standardMonths} months`, 'What is left at the end'],
   [h.a('debt-management-plan', 'Debt management plan'), 'Can repay in full at a lower rate', 'Free with a charity', 'Until repaid', 'Nothing'],
   [h.a('bankruptcy', 'Bankruptcy'), 'Cannot pay, over DRO limits', `${h.gbp(B.fee)} + assets`, `${B.dischargeMonths} months, income payments up to ${B.ipaMaxMonths} months`, 'Most debts'],
   [h.a('trust-deed', 'Protected trust deed'), `Scotland, debts of ${h.gbp(T.minDebt)} or more`, 'Fees from contributions', `${T.paymentMonths} months`, 'What is left at the end'],
@@ -41,7 +41,7 @@ ${h.table(['Solution', 'Who it suits', 'Cost', 'Length', 'Writes off'], [
 <h2>Step 2: separate priority and other debts</h2>
 <p>Some creditors have stronger powers and must be dealt with first, whatever solution you choose. They are called priority debts.</p>
 <ul><li>Rent and mortgage arrears: you could lose your home.</li><li>${h.a('council-tax-arrears', 'Council tax')}: ${h.a('bailiffs', 'bailiffs')}, deductions from wages or benefits and, in England only (not Wales), rarely prison.</li><li>Energy arrears: a prepayment meter.</li><li>Court fines, child maintenance, TV licence and tax arrears.</li></ul>
-<p>Cards, loans, overdrafts, catalogues, buy now pay later and most money owed to friends or family are non-priority debts. Creditors can sue for them and get a ${h.a('ccj', 'county court judgment')}, but cannot cut off a service or evict you.</p>
+<p>Cards, loans, overdrafts, catalogues, buy now pay later, phone bills and most money owed to friends or family are non-priority debts. Creditors can sue for them and get a ${h.a('ccj', 'county court judgment')}, but cannot cut off a service or evict you.</p>
 <h2>Step 3: see which solutions are open</h2>
 <p>The checker above applies the official limits to your figures. Three typical cases, worked out with the same engine, show how the answer changes.</p>
 ${h.table(['Situation', 'Surplus', 'DRO', 'IVA writes off', 'DMP length'], C.map((c) => [c.who, h.gbp(c.r.surplus), st(c.r.dro.eligible), c.r.iva.paysInFull ? 'Repays in full' : c.r.iva.belowTypicalSurplus ? 'Unlikely at this payment' : h.gbp(c.r.iva.writtenOff), Number.isFinite(c.r.dmp) ? `About ${Math.round(c.r.dmp / 12)} years` : 'Never']), 'England and Wales, average IVA fees, interest frozen in the DMP', ['l', 'r', 'l', 'r', 'r'])}

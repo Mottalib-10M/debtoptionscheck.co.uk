@@ -11,7 +11,7 @@ export default (): MiniSpec => ({
   exemple: 'Example for a £6,200 card debt judgment dated the 10th of this month',
   inputs: [
     { id: 'amount', label: 'Amount of the judgment', def: 6200, unit: '£', max: 10_000_000 },
-    { id: 'day', label: 'Day of the judgment', def: 10, max: 31, help: 'On the court letter (it may say N30 at the top).' },
+    { id: 'day', label: 'Day of the judgment', def: 10, max: 31, help: 'On the court letter (it may say N30 at the top). Only a claim form so far? There is no judgment yet: reply within 14 days.' },
     { id: 'month', label: 'Month', def: M, options: monthOptions() },
     { id: 'year', label: 'Year', def: Y, options: yearOptions(Y - 7, Y) },
     { id: 'cca', label: 'Is it for a card, loan, overdraft or buy now pay later?', def: 1, options: yesNo(), help: 'If yes, no 8% judgment interest is added.' },
