@@ -42,5 +42,6 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
   - Tour 5 : 7/6/8, 7/7/8, 7/6/7.
   - Tour 6 : 7/7/8, 7/7/8, 6/6/8.
   - Tour 7 : 7/6/8, 7/6/6, 6/5/8.
-- Tour 8 lancé sur la version f964a0e (corrections du tour 7), captures dans scratchpad/captures-debt-t9.
-- Étape suivante : copier les rapports du tour 8 à la racine de reports/test-naif-2026-11-25/, avec synthese.md et version.txt (f964a0e), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`.
+  - Tour 8 : 7/7/8, 7/7/8, 6/6/8.
+- Tour 9 lancé sur la version b918b2f, captures dans scratchpad/captures-debt-t10.
+- Étape suivante : copier les rapports du tour 9 à la racine de reports/test-naif-2026-11-25/, avec synthese.md et version.txt (b918b2f), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`.

@@ -29,7 +29,7 @@ ${h.table(['Stage', 'Council, magistrates, county court', 'High Court (writ)'], 
   ['Sale or disposal', `${h.gbp(G.sale)} + ${h.pct(G.pctSale)} above ${h.gbp(G.threshold)}`, `${h.gbp(H.sale)} + ${h.pct(H.pctSale)} above ${h.gbp(H.threshold)}`],
 ], 'Taking Control of Goods (Fees) Regulations 2014, Tables 1 and 2', ['l', 'l', 'l'])}
 <h2>Total fees for some common debts</h2>
-${h.table(['Debt', 'Letter only', 'After a visit', 'After sale'], rows, 'Council, magistrates or county court enforcement', ['l', 'r', 'r', 'r'])}
+${h.table(['Debt', 'Letter only', 'Total fees after a visit', 'Total fees after sale'], rows, 'Council, magistrates or county court enforcement', ['l', 'r', 'r', 'r'])}
 <p>The percentage applies only to the part above the threshold: on ${h.gbp(3000)}, it is ${h.pct(G.pctEnforcement)} of ${h.gbp(3000 - G.threshold)}.</p>
 <h2>Who can be protected</h2>
 <p>If you are disabled, seriously ill, elderly, pregnant, recently bereaved or have young children, tell the bailiff company and the creditor in writing. National standards require them to take this into account, and many councils pause or recall the debt. A ${h.a('breathing-space', 'breathing space')} also stops enforcement for ${h.P.breathing.standardDays} days.</p>

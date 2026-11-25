@@ -17,7 +17,7 @@ interface Opt { id: string; name: string; short: string; badge?: string; what: s
 
 const LIGNES: Array<[string, string]> = [['rent', 'Rent or mortgage'], ['ctax', 'Council tax'], ['energy', 'Energy and water'], ['food', 'Food and household'], ['travel', 'Travel and phone'], ['other', 'Childcare and other essentials']];
 
-const DEF = { nation: 0, debts: 18000, income: 1650, spending: 1560, own: 0, assets: 0, vehicle: 0, home: 160000, secured: 120000 };
+const DEF = { nation: 0, debts: 12000, income: 1450, spending: 1390, own: 0, assets: 0, vehicle: 0, home: 160000, secured: 120000 };
 
 export function rows(v: typeof DEF): Opt[] {
   const n: Nation = nationOf(v.nation);
@@ -28,7 +28,7 @@ export function rows(v: typeof DEF): Opt[] {
     const f = r.dro.failed.map((c) => c.key);
     const near = !r.dro.eligible && f.length === 1 && f[0] === 'surplus' && s - P.dro.maxSurplusMonthly <= 50;
     out.push({ id: 'dro', short: 'Debt relief order', name: 'Debt relief order (DRO)', what: `${r.dro.eligible ? 'Debts' : 'If you qualify: debts'} wiped after ${P.dro.lengthMonths} months, no fee`, status: r.dro.eligible ? 'open' : near ? 'near' : 'closed',
-      why: r.dro.eligible ? 'Every limit is met' : f.length === 1 && f[0] === 'surplus' ? `Not for you yet: ${gbp(s - P.dro.maxSurplusMonthly)} a month over the ${gbp(P.dro.maxSurplusMonthly)} limit for money left over. An adviser can check your budget: small changes can open this free route` : `Over the limit on: ${f.map((k) => ({ debts: 'debts', surplus: 'money left over', assets: 'savings, valuables or home equity', vehicle: 'car value', nation: 'where you live', residence: 'residence', repeat: 'previous DRO', other: 'other procedure' }[k])).join(', ')}`,
+      why: r.dro.eligible ? 'Every limit is met' : f.length === 1 && f[0] === 'surplus' ? `${ex ? 'In this example' : 'Not for you yet'}: ${gbp(s - P.dro.maxSurplusMonthly)} a month over the ${gbp(P.dro.maxSurplusMonthly)} limit for money left over. An adviser can check your budget: small changes can open this free route` : `Over the limit on: ${f.map((k) => ({ debts: 'debts', surplus: 'money left over', assets: 'savings, valuables or home equity', vehicle: 'car value', nation: 'where you live', residence: 'residence', repeat: 'previous DRO', other: 'other procedure' }[k])).join(', ')}`,
       cost: 'No fee', length: `${P.dro.lengthMonths} months`, writeOff: r.dro.eligible ? gbp(v.debts) : near ? `${gbp(v.debts)} if you get under the limit` : 'Nothing', href: '/en/debt-relief-order/' });
   }
   if (n !== 'scot') {
@@ -44,11 +44,11 @@ export function rows(v: typeof DEF): Opt[] {
   }
   if (n === 'ew') {
     const b = r.bankruptcy;
-    out.push({ id: 'bk', short: 'Bankruptcy', badge: v.debts < 5000 ? 'Last resort: rarely needed for small debts' : undefined, name: 'Bankruptcy', what: 'Most debts wiped; what you own of value can be sold', status: 'maybe', why: b.homeAtRisk ? `A serious step: home equity over ${gbp(P.bankruptcy.homeEquityThreshold)} is at risk` : 'A serious step, usually when nothing else works. Things of value can be sold (a modest car needed for work is usually kept); a few jobs are restricted',
+    out.push({ id: 'bk', short: 'Bankruptcy', badge: v.debts < 5000 ? 'Last resort: rarely needed for small debts' : 'Last resort: talk to an adviser first', name: 'Bankruptcy', what: 'Most debts wiped; what you own of value can be sold', status: 'maybe', why: b.homeAtRisk ? `A serious step: home equity over ${gbp(P.bankruptcy.homeEquityThreshold)} is at risk` : 'A serious step, usually when nothing else works. Things of value can be sold (a modest car needed for work is usually kept); a few jobs are restricted',
       cost: `${gbp(b.fee)} fee${b.ipaTotal > 0 ? ` + up to ${gbp(b.ipaTotal)} income payments` : ''}`, length: `${b.dischargeMonths} months (income payments up to ${P.bankruptcy.ipaMaxMonths} months)`, writeOff: b.ipaTotal > 0 ? `${gbp(v.debts)} of debts, but you may have to pay up to ${gbp(b.ipaTotal)} first (money left each month, for up to ${P.bankruptcy.ipaMaxMonths / 12} years)` : gbp(v.debts), href: '/en/bankruptcy/' });
   }
   const m = r.dmp;
-  out.push({ id: 'dmp', short: 'Debt management plan', badge: Number.isFinite(m) && s > 0 && m > 120 ? 'Possible but very long' : undefined, name: 'Debt management plan (DMP)', what: 'Repay everything at a lower monthly rate', status: Number.isFinite(m) && s > 0 ? (m > 120 ? 'maybe' : 'open') : 'closed', why: s <= 0 ? 'Needs money left over each month' : m > 120 ? `Would take about ${Math.round(m / 12)} years: ask an adviser about faster routes` : 'Informal: repays everything, interest usually frozen',
+  out.push({ id: 'dmp', short: 'Payment plan with your lenders', badge: Number.isFinite(m) && s > 0 && m > 120 ? 'Possible but very long' : undefined, name: 'Payment plan or debt management plan (DMP)', what: 'Repay everything at a lower monthly rate, agreed with your lenders by you or a free adviser', status: Number.isFinite(m) && s > 0 ? (m > 120 ? 'maybe' : 'open') : 'closed', why: s <= 0 ? 'Needs money left over each month' : m > 120 ? `Would take about ${Math.round(m / 12)} years: ask an adviser about faster routes` : 'Informal: repays everything, interest usually frozen',
     cost: 'Free with a charity', length: Number.isFinite(m) && s > 0 ? `About ${Math.round(m / 12)} years (${num(m)} months)` : 'Not possible without money left over', writeOff: 'Nothing', href: '/en/debt-management-plan/' });
   const rang: Record<string, number> = { dro: 0, dmp: 1, iva: 2, td: 2, bk: 3 };
   return out.sort((a, b) => rang[a.id] - rang[b.id]);
@@ -83,8 +83,8 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues and arrears (council tax, rent, energy)." />
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
-        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents'). Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
-        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone. Not debt payments (cards, loans, buy now pay later). List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
+        <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents' or housemates'). Counting it does not make them liable for your debts. Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
+        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone. Include child maintenance you pay. Not debt payments (cards, loans, buy now pay later). List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
         <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Owners: a DRO is usually closed if the home is worth more than the mortgage." />
         {v.own === 1 && <NumberField id={f('home')} label="Home value today" value={v.home} onChange={set('home')} unit="£" max={10_000_000} />}
         {v.own === 1 && <NumberField id={f('secured')} label="Mortgage and secured loans left" value={v.secured} onChange={set('secured')} unit="£" max={10_000_000} />}

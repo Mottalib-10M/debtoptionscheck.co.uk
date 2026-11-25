@@ -21,7 +21,7 @@ export default (): MiniSpec => ({
     const d = statuteBarredDate(last, n, v.mortgage === 1 && n !== 'scot');
     const done = d <= BUILD_TODAY;
     return {
-      head: [ex ? (done ? 'Example only: a debt last paid in that month has been too old to take to court since about' : 'Example only: a debt last paid in that month will be too old to take to court from about') : done ? 'Too old to take to court (statute barred) since about' : 'Too old to take to court (statute barred) from about', dateEn(d)],
+      head: [ex ? (done ? 'Example: too old to take to court since about' : 'Example: too old to take to court from about') : done ? 'Too old to take to court (statute barred) since about' : 'Too old to take to court (statute barred) from about', dateEn(d)],
       rows: [
         ['Period that applies', `${limitationYears(n, v.mortgage === 1 && n !== 'scot')} years${n === 'scot' ? ' (prescription: the debt is extinguished)' : ''}`],
         ['Counted from your last payment', dateEn(last)],
