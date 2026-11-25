@@ -19,7 +19,7 @@ const LIGNES: Array<[string, string]> = [['rent', 'Rent or mortgage'], ['ctax', 
 
 const DEF = { nation: 0, debts: 12000, income: 1450, spending: 1390, own: 0, assets: 0, vehicle: 0, home: 160000, secured: 120000 };
 
-export function rows(v: typeof DEF): Opt[] {
+export function rows(v: typeof DEF, ex = false): Opt[] {
   const n: Nation = nationOf(v.nation);
   const r = debtOptions({ nation: n, debts: v.debts, income: v.income, spending: v.spending, assets: v.assets, vehicle: v.vehicle, homeValue: v.own ? v.home : 0, secured: v.own ? v.secured : 0 });
   const out: Opt[] = [];
@@ -61,7 +61,7 @@ const BADGE_EX: Record<St, string> = { open: 'Open in this example', maybe: 'Pos
 export function closest(list: Opt[]): [string, string] {
   const o = list.find((x) => x.status === 'open') ?? list.find((x) => x.status === 'near');
   if (!o) return ['A free adviser', 'Your figures fit no route neatly: an adviser can look at every option with you.'];
-  return o.status === 'near' ? [`${o.short}, just over the limit`, o.why.replace('Not for you yet: ', '').replace('. An adviser can check your budget: small changes can open this free route', '. A free adviser can check if your budget brings you under it')] : [o.short, o.why];
+  return o.status === 'near' ? [`${o.short}, just over the limit`, o.why.replace(/^(Not for you yet|In this example): /, '').replace('. An adviser can check your budget: small changes can open this free route', '. A free adviser can check if your budget brings you under it')] : [o.short, o.why];
 }
 const BADGE_CLS: Record<St, string> = { open: 'border-green-700 text-green-800', maybe: 'border-amber-700 text-amber-900', near: 'border-amber-700 text-amber-900', closed: 'border-navy-400 text-navy-700' };
 
@@ -72,10 +72,10 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const [lignes, setLignes] = useState<Record<string, number>>({});
   // Le total des lignes remplace « Essential spending » dès qu'une ligne est saisie.
   const ligne = (k: string) => (x: number) => { const n = { ...lignes, [k]: x }; setLignes(n); set('spending')(Object.values(n).reduce((a, b) => a + b, 0)); };
-  const list = useMemo(() => rows(v), [v]);
   const surplus = v.income - v.spending;
-  const [best, bestWhy] = closest(list);
   const ex = !Object.keys(touched).length;
+  const list = useMemo(() => rows(v, ex), [v, ex]);
+  const [best, bestWhy] = closest(list);
   const f = (k: string) => `${id}-${k}`;
   const form = (
     <>
@@ -84,7 +84,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues and arrears (council tax, rent, energy)." />
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents' or housemates'). Counting it does not make them liable for your debts. Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
-        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone. Include child maintenance you pay. Not debt payments (cards, loans, buy now pay later). List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
+        <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone, child maintenance you pay. Not debt payments. Missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
         <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Owners: a DRO is usually closed if the home is worth more than the mortgage." />
         {v.own === 1 && <NumberField id={f('home')} label="Home value today" value={v.home} onChange={set('home')} unit="£" max={10_000_000} />}
         {v.own === 1 && <NumberField id={f('secured')} label="Mortgage and secured loans left" value={v.secured} onChange={set('secured')} unit="£" max={10_000_000} />}
