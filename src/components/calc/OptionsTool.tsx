@@ -85,16 +85,16 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours plus a partner's (not your parents'). Wages, tips, benefits, pensions, maintenance received. Self-employed: what you take home after costs and tax. If it changes, use your average over the last 3 months." />
         <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent or mortgage, council tax, energy, food, childcare, travel, phone. Not debt payments (cards, loans, buy now pay later). List every real cost (childcare too): missing costs can wrongly put you over the £75-a-month limit for a debt relief order (DRO)." />
-        <details className="rounded-lg border border-navy-200 px-3 py-2 sm:col-span-2" data-repli>
-          <summary className="cursor-pointer text-sm font-medium text-navy-700">Not sure of your spending? Add it up line by line</summary>
-          <div className="mt-3 grid gap-5 sm:grid-cols-2">
-            {LIGNES.map(([k, l]) => <NumberField key={k} id={f(k)} label={l} value={lignes[k] ?? 0} onChange={ligne(k)} unit="£" max={100_000} />)}
-          </div>
-        </details>
         <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Owners: a DRO is usually closed if the home is worth more than the mortgage." />
         {v.own === 1 && <NumberField id={f('home')} label="Home value today" value={v.home} onChange={set('home')} unit="£" max={10_000_000} />}
         {v.own === 1 && <NumberField id={f('secured')} label="Mortgage and secured loans left" value={v.secured} onChange={set('secured')} unit="£" max={10_000_000} />}
       </div>
+      <details className="rounded-lg border border-navy-200 px-3 py-2" data-repli>
+        <summary className="cursor-pointer text-sm font-medium text-navy-700">Not sure of your spending? Add it up line by line</summary>
+        <div className="mt-3 space-y-5">
+          {LIGNES.map(([k, l]) => <NumberField key={k} id={f(k)} label={l} value={lignes[k] ?? 0} onChange={ligne(k)} unit="£" max={100_000} />)}
+        </div>
+      </details>
       <details className="rounded-lg border border-navy-200 px-3 py-2" data-repli>
         <summary className="cursor-pointer text-sm font-medium text-navy-700">Savings, valuables and car (optional, tap to add): savings {gbp(v.assets)} · car {gbp(v.vehicle)}</summary>
         <div className="mt-3 grid gap-5 sm:grid-cols-2">
