@@ -1,14 +1,14 @@
 import type { MiniSpec } from '../mini-types';
 import { trustDeedEstimate } from '../engine/debt';
 import { P } from '../engine/params';
-import { gbp, num, path } from './_kit';
+import { DEBTS_KEY, gbp, num, path } from './_kit';
 /** Trust deed protégé (Écosse) : seuil de 5 000 £, 48 mois de contributions, part effacée. */
 export default (): MiniSpec => ({
   title: 'Protected trust deed calculator (Scotland)',
   cta: 'Compare with the other options',
   exemple: (v) => `Example for £${num(v.debt)} of debts and £${num(v.monthly)} a month`,
   inputs: [
-    { id: 'debt', label: 'Total debts', def: 18000, unit: '£', max: 5_000_000 },
+    { id: 'debt', label: 'Total debts', def: 18000, unit: '£', max: 5_000_000, remember: DEBTS_KEY },
     { id: 'monthly', label: 'Monthly contribution', def: 180, unit: '£', max: 100_000, help: 'Set by the trustee with the Common Financial Tool.' },
     { id: 'fees', label: 'Trustee fees and outlays', def: 0, unit: '£', max: 100_000, avance: true, help: 'Ask the trustee for the figure; they come out of your contributions.' },
   ],

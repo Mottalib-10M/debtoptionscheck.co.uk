@@ -3,14 +3,22 @@
  * chacune coûte, dure et efface. Calcul : lib/engine/debt.ts (debtOptions), seuils : params-2026.json.
  * Premier rendu = valeurs par défaut (§17.5) ; rien n'est écrit dans l'adresse avant une saisie (§18.1).
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { Shell, Head, Note } from './kit';
 import MentionExemple from './MentionExemple';
 import { debtOptions, type Nation } from '../../lib/engine/debt';
 import { P } from '../../lib/engine/params';
-import { gbp, num, nationOptions, nationOf } from '../../lib/minis/_kit';
+import { DEBTS_KEY, NATION_KEY, gbp, num, nationInput, nationOf } from '../../lib/minis/_kit';
+import { optionsDe, valeurRetenue } from '../../lib/mini-etat';
+import { libellesTrame } from '../../lib/libelles-trame';
+
+// Trame 2026-11-25 : « Where you live » vide par défaut et retenu, comme dans les mini-simulateurs (lib/mini-etat.ts).
+const NATION = nationInput();
+const MEMO: Array<[keyof typeof DEF, string]> = [['nation', NATION_KEY], ['debts', DEBTS_KEY]];
+const lire = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+const ecrire = (k: string, x: number) => { try { if (x) localStorage.setItem(k, String(x)); else localStorage.removeItem(k); } catch { /* stockage bloqué */ } };
 
 type St = 'open' | 'maybe' | 'near' | 'closed';
 interface Opt { id: string; name: string; short: string; badge?: string; what: string; status: St; why: string; cost: string; length: string; writeOff: string; href: string }
@@ -68,21 +76,29 @@ const BADGE_CLS: Record<St, string> = { open: 'border-green-700 text-green-800',
 export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const [v, setV] = useState(DEF);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const set = (k: keyof typeof DEF) => (x: number) => { setV((o) => ({ ...o, [k]: x })); setTouched((o) => ({ ...o, [k]: true })); };
+  const set = (k: keyof typeof DEF) => (x: number) => { setV((o) => ({ ...o, [k]: x })); setTouched((o) => ({ ...o, [k]: true })); const m = MEMO.find(([c]) => c === k); if (m) ecrire(m[1], x); };
+  // Relu après le premier rendu : le HTML du build reste celui des valeurs par défaut.
+  useEffect(() => {
+    const r = MEMO.map(([k, cle]) => [k, valeurRetenue(k === 'nation' ? NATION : { id: k, label: '', def: 0 }, lire(cle))] as const).filter(([, x]) => x !== undefined) as Array<[string, number]>;
+    if (r.length) { setV((o) => ({ ...o, ...Object.fromEntries(r) })); setTouched((o) => ({ ...o, ...Object.fromEntries(r.map(([k]) => [k, true])) })); }
+  }, []);
+  const attente = !v.nation;
   const [lignes, setLignes] = useState<Record<string, number>>({});
   // Le total des lignes remplace « Essential spending » dès qu'une ligne est saisie.
   const ligne = (k: string) => (x: number) => { const n = { ...lignes, [k]: x }; setLignes(n); set('spending')(Object.values(n).reduce((a, b) => a + b, 0)); };
   const surplus = v.income - v.spending;
-  const ex = !Object.keys(touched).length;
+  // Choisir où l'on vit ne rend pas les chiffres d'exemple siens : la mention d'exemple reste.
+  const chiffres = Object.fromEntries(Object.entries(touched).filter(([k]) => k !== 'nation'));
+  const ex = !Object.keys(chiffres).length;
   const list = useMemo(() => rows(v, ex), [v, ex]);
   const [best, bestWhy] = closest(list);
   const f = (k: string) => `${id}-${k}`;
   const form = (
     <>
-      <MentionExemple lang="en" touched={touched} modifiables={8} suppose="These are example figures, not yours" />
+      <MentionExemple lang="en" touched={chiffres} modifiables={8} suppose="These are example figures, not yours" />
       <div className="grid gap-5 sm:grid-cols-2">
+        <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={optionsDe(NATION)!} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues, phone bills, arrears. Not student loans: nothing wipes them." />
-        <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={nationOptions()} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('income')} label="Household income a month, after tax" value={v.income} onChange={set('income')} unit="£" max={1_000_000} help="Yours and a partner's (not parents' or housemates'): wages, benefits, pensions. A partner does not become liable. Self-employed: average take-home over 3 months." />
         <NumberField id={f('spending')} label="Essential spending a month" value={v.spending} onChange={set('spending')} unit="£" max={1_000_000} help="Rent, council tax, energy, food, childcare, travel, phone, child maintenance you pay. Not debt payments. Not sure? Add it up just below." />
       </div>
@@ -107,9 +123,17 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
       <p className="text-sm font-medium text-navy-700">No button to press: the result below updates as you type.</p>
     </>
   );
-  const result = (
+  const lib = libellesTrame('en');
+  const result = attente ? (
+    <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
+      <p className="font-semibold text-navy-900">{NATION.choisir}</p>
+      <p className="mt-1">{lib.invite}</p>
+      <p className="mt-3 flex flex-wrap justify-center gap-2">{NATION.rapides.map((r) => (
+        <button key={r} type="button" data-rapide className="rounded-full border border-navy-300 bg-white px-3 py-1 text-sm font-medium text-accent-700 hover:border-accent-500" onClick={() => set('nation')(Number(r))}>{NATION.options.find((o) => o.value === r)!.label}</button>))}</p>
+    </div>
+  ) : (
     <>
-      <MentionExemple lang="en" touched={touched} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
+      <MentionExemple lang="en" touched={chiffres} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
       <Head label={ex ? `Not your result: someone with ${gbp(v.debts)} of debts` : 'Closest option for you'} value={ex ? `Example: ${best[0].toLowerCase()}${best.slice(1)}` : best} rappel={ex ? '' : undefined} sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
@@ -124,7 +148,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         <li><strong>Partner died?</strong> Debts only in their name are paid from what they left, not by you; joint debts are yours. Check with a free adviser before paying.</li>
         <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>
       </ul>
-      {list.map((o) => (
+      {!attente && list.map((o) => (
         <a key={o.id} href={o.href} className="block rounded-lg border border-navy-200 p-4 no-underline hover:border-accent-300 hover:bg-accent-50">
           <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><span className="font-semibold text-navy-900">{o.name}</span><span className={`rounded border px-2 py-0.5 text-xs font-semibold ${BADGE_CLS[o.status]}`}>{o.badge ?? (ex ? BADGE_EX : BADGE)[o.status]}</span></span>
           <span className="mt-1 block text-sm text-navy-800">{o.why}</span>

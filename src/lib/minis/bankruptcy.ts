@@ -1,15 +1,15 @@
 import type { MiniSpec } from '../mini-types';
 import { bankruptcyEstimate } from '../engine/debt';
 import { P } from '../engine/params';
-import { gbp, num } from './_kit';
+import { DEBTS_KEY, SURPLUS_KEY, gbp, num } from './_kit';
 /** Faillite (Angleterre et pays de Galles) : frais, income payments agreement, équité du logement. */
 export default (): MiniSpec => ({
   title: 'Bankruptcy cost calculator',
   cta: 'Would a DRO be cheaper?',
   exemple: (v) => `Example for £${num(v.debt)} of debts and £${num(v.surplus)} a month spare`,
   inputs: [
-    { id: 'debt', label: 'Total debts', def: 60000, unit: '£', max: 50_000_000 },
-    { id: 'surplus', label: 'Spare each month after reasonable living costs', def: 120, unit: '£', max: 100_000 },
+    { id: 'debt', label: 'Total debts', def: 60000, unit: '£', max: 50_000_000, remember: DEBTS_KEY },
+    { id: 'surplus', label: 'Spare each month after reasonable living costs', def: 120, unit: '£', max: 100_000, remember: SURPLUS_KEY },
     { id: 'home', label: 'Home value, if you own', def: 0, unit: '£', max: 10_000_000, avance: true },
     { id: 'secured', label: 'Mortgage left', def: 0, unit: '£', max: 10_000_000, avance: true, showIf: (v) => v.home > 0 },
   ],

@@ -1,7 +1,7 @@
 import type { MiniSpec } from '../mini-types';
 import { dmpMonths, ivaEstimate } from '../engine/debt';
 import { P } from '../engine/params';
-import { gbp, num, pct, path } from './_kit';
+import { DEBTS_KEY, gbp, num, pct, path } from './_kit';
 const years = (m: number) => (Number.isFinite(m) ? `${Math.floor(m / 12)} years ${m % 12} months` : 'Never');
 /** DMP : durée selon la dette et la mensualité, intérêts gelés ou non ; comparée aux 5 ans d'une IVA. */
 export default (): MiniSpec => ({
@@ -9,7 +9,7 @@ export default (): MiniSpec => ({
   cta: 'IVA on the same figures',
   exemple: (v) => `Example for £${num(v.debt)} repaid at £${num(v.monthly)} a month`,
   inputs: [
-    { id: 'debt', label: 'Debts in the plan', def: 14000, unit: '£', max: 5_000_000 },
+    { id: 'debt', label: 'Debts in the plan', def: 14000, unit: '£', max: 5_000_000, remember: DEBTS_KEY },
     { id: 'monthly', label: 'Monthly payment', def: 250, unit: '£', max: 100_000, help: 'Free providers charge no fee: all of it goes to creditors.' },
     { id: 'apr', label: 'Interest still charged (yearly rate)', def: 0, unit: '%', max: 100, decimals: 1, avance: true, help: 'Most creditors freeze it, but they do not have to.' },
   ],

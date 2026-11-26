@@ -8,7 +8,14 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export const monthOptions = () => MONTHS.map((m, i) => ({ value: String(i + 1), label: m }));
 export const yearOptions = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => to - i).map((y) => ({ value: String(y), label: String(y) }));
 export const yesNo = () => [{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }];
-export const nationOptions = () => [{ value: '0', label: 'England or Wales' }, { value: '1', label: 'Scotland' }, { value: '2', label: 'Northern Ireland' }];
-export const nationOf = (v: number) => (v === 1 ? 'scot' : v === 2 ? 'ni' : 'ew') as 'ew' | 'scot' | 'ni';
+// Trame 2026-11-25 : « Where you live » vide par défaut (0 = pas encore choisi), retenu d'une page à l'autre.
+export const nationOptions = () => [{ value: '1', label: 'England or Wales' }, { value: '2', label: 'Scotland' }, { value: '3', label: 'Northern Ireland' }];
+export const nationOf = (v: number) => (v === 2 ? 'scot' : v === 3 ? 'ni' : 'ew') as 'ew' | 'scot' | 'ni';
+export const NATION_KEY = 'debtoptionscheck-nation';
+/** Champ « Where you live » de la trame : vide, trois boutons rapides, mémorisé. */
+export const nationInput = (label = 'Where you live') => ({ id: 'nation', label, def: 0, options: nationOptions(), choisir: 'Choose where you live', rapides: ['1', '2', '3'], remember: NATION_KEY });
+/** Montants communs à plusieurs pages (dettes, reste mensuel) : retenus d'une page à l'autre (testeurs : « un exemple différent sur chaque page »). */
+export const DEBTS_KEY = 'debtoptionscheck-debts';
+export const SURPLUS_KEY = 'debtoptionscheck-surplus';
 /** Liens « réponse » vers les pages du site (chemins en dur côté client, sans importer le routeur). */
 export const path = (slug: string) => `/en/${slug}/`;

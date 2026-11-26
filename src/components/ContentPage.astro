@@ -47,8 +47,12 @@ const homeHref = route('home', lang);
     </div>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
     <p class="mb-8 text-sm text-navy-700">Published by <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>, an independent publisher that sells no debt solution · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
-    <div class="prose prose-slate max-w-none">
+    {/* Trame 2026-11-25 : l'outil et la réponse d'abord ; le texte de fond (étapes, tableaux, références) replié, présent dans le HTML. */}
+    <details data-fond class="mb-8">
+      <summary class="cursor-pointer list-none rounded-lg border border-navy-300 bg-white px-4 py-3 font-semibold text-accent-700 hover:border-accent-500 [&::-webkit-details-marker]:hidden">Read the full guide: limits, steps and the rules ▾</summary>
+    <div class="prose prose-slate mt-4 max-w-none">
       {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc" data-simulateur-secondaire><MiniSim client:visible kind={p} lang={lang} href={homeHref} idPrefix={`s${i}`} /></div>)}
     </div>
+    </details>
   </article>
 </PageLayout>
