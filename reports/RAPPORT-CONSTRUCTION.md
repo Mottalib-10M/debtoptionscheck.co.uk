@@ -79,3 +79,13 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
 - Verdicts tus pendant l'exemple : outil de l'accueil (`Head verdict`, mention posée par `Shell`), DRO et charging order (`verdict: true`) ; plus de « Example: » dans les titres (CCJ, statute barred) ni de libellés de position (« above », « below »).
 - Doublon check-simulateurs : mini DRO de la page faillite remplacé par un lien `data-lien-outil` vers la page DRO (chiffres retenus).
 - Captures du tour 17 : port 47193, 3 cas `--neuf` (Darren accueil 15 000 / 1 900 / 1 850 Angleterre ; Chloe DRO 3 500 / 40 ; Margaret council tax Pays de Galles 1 900, 3 versements payés).
+- `check-puis-captures.sh` : 0 au 3e passage (1er : check-layout « en-tête trop plein » de 83 px à 1 024 px, menu raccourci en « Get out of debt », « Lenders chasing me », « Bailiffs, council tax », « Check my options » ; 2e : gestes `[data-rapide]` sans effet sur les minis, la trame y pose désormais des boutons `[data-boutons] button`). Commit testé 6f20b1d.
+- **Tour 17 (reports/test-naif-2026-11-26-tour17)** : Darren 7/7/8 · Chloe 7/7/7 · Margaret 7/7/8 → **Clarté 7,0 ; Facilité 7,0 ; Utilité 7,7**. `check-test-naif.py` : 0 défaut → **VALIDÉ**. Avant le portage (tour 16) : 6,0 / 5,3 / 7,3 ; tour 15 : 7,0 / 6,7 / 7,7.
+- Reste (pistes du tour 17, non corrigées pour garder la version testée) : page council tax au Pays de Galles (rappel facultatif contre « within 7 days », texte et exemple anglais à 2 100 £ sous un choix Wales, action « appelez votre council ») ; inconvénients du DRO dans le résultat ; « Closest option » ; conseils entre verdict et cartes ; alerte de l'exemple huissiers.
+
+### Défauts de factory vus pendant ce portage (2026-11-26)
+1. `check-puis-captures.sh` : la recette ne dit pas que les champs `choisir` des minis sont rendus en boutons (`[data-boutons] button`) et non plus en `[data-rapide]` : un geste `cliquer=[data-rapide]` échoue (timeout) sur une page à mini-simulateur et coûte un passage complet (~40 min).
+2. `scripts/check-layout.mjs` (en-tête trop plein) : la vérification n'existe que dans `check:navigateur`, après 25 min de `check:statique` ; un menu trop long n'est vu qu'à ce moment-là.
+3. `captures.mjs` : après les gestes, l'écran « -1 » des cas part défilé (FAQ ou bas de page) ; 2 testeurs sur 3 l'ont relevé (déjà noté par le pilote).
+4. `tests/trame-2026-11-26.test.ts` l. ~ « ligne de rappel » : exige la chaîne exacte `dessous && cle && !enExemple` ; une condition de site plus stricte (`cle?.value`) échoue au test sans être fausse (contourné : `dessous && cle && !enExemple && cle.value`).
+5. Libellé de trame « This device remembers your choice » jugé inquiétant sur un sujet intime (T2).
