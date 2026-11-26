@@ -33,7 +33,7 @@ ${h.table(['Stage', 'What happens', 'When'], [
 ], 'Bankruptcy in England and Wales', ['l', 'l', 'l'])}
 <h2>Bankruptcy or a debt relief order?</h2>
 <p>If your debts are under ${h.gbp(h.P.dro.maxDebt)}, your surplus under ${h.gbp(h.P.dro.maxSurplusMonthly)} and you own little, a ${h.a('debt-relief-order', 'debt relief order')} has the same effect at no fee. Bankruptcy fits people who are over those limits but cannot repay, or whose creditors already petition.</p>
-<!--mini:debt-relief-order-->
+<p><a data-lien-outil href="/en/debt-relief-order/" class="font-semibold text-accent-700 underline">Check if a debt relief order fits you instead (your figures carry over) →</a></p>
 <h2>Your home</h2>
 <p>Equity is the value minus the mortgage and other secured loans. If your share is worth more than ${h.gbp(B.homeEquityThreshold)}, the trustee can force a sale, but usually first offers it to a partner or family member. If the trustee does nothing within ${B.homeReturnYears} years, your share normally comes back to you.</p>
 ${h.help('Bankruptcy is hard to undo. A free adviser checks first whether a DRO, an IVA or a breathing space would work.')}

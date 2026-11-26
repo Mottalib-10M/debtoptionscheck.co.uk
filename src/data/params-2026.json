@@ -496,5 +496,19 @@
   "councilTax": {
     "reminderDays": 7,
     "_src": "ctRegs reg. 23: an instalment unpaid after a reminder becomes, after the further 7 days, the whole of the remaining year's balance; a second failure in the same year loses instalments without a new reminder. Costs of the summons and liability order are set by each council and the magistrates: not modelled."
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : outils et mini-simulateurs partent de ces valeurs.",
+    "description": {
+      "en": "Example for £12,000 of debts and £60 spare a month"
+    },
+    "valeurs": {
+      "debts": 12000,
+      "surplus": 60,
+      "income": 1450,
+      "spending": 1390,
+      "assets": 0,
+      "vehicle": 0
+    }
   }
 }

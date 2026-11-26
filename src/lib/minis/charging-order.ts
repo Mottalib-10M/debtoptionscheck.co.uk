@@ -22,6 +22,7 @@ export default (): MiniSpec => ({
         ['Judgment interest on the charge', i.applies ? `${gbp(i.yearly)} a year (8%)` : i.reason === 'cca' ? 'None (regulated credit)' : `None (under ${gbp(P.ccj.interestMin)})`],
         ['Owed when the home is sold', gbp(v.debt + extra)],
       ],
+      verdict: true,
       note: 'The court weighs your family and home before ordering a sale: it is rare and never automatic.',
     };
   },

@@ -25,7 +25,9 @@ interface Opt { id: string; name: string; short: string; badge?: string; what: s
 
 const LIGNES: Array<[string, string]> = [['rent', 'Rent or mortgage'], ['ctax', 'Council tax'], ['energy', 'Energy and water'], ['food', 'Food and household'], ['travel', 'Travel and phone'], ['other', 'Childcare and other essentials']];
 
-const DEF = { nation: 0, debts: 12000, income: 1450, spending: 1390, own: 0, assets: 0, vehicle: 0, home: 160000, secured: 120000 };
+// Le personnage d'exemple unique du site (params-2026.json `exemple`, trame 2026-11-26).
+const EX = P.exemple.valeurs;
+const DEF = { nation: 0, debts: EX.debts, income: EX.income, spending: EX.spending, own: 0, assets: EX.assets, vehicle: EX.vehicle, home: 160000, secured: 120000 };
 
 export function rows(v: typeof DEF, ex = false): Opt[] {
   const n: Nation = nationOf(v.nation);
@@ -96,7 +98,6 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const f = (k: string) => `${id}-${k}`;
   const form = (
     <>
-      {ex && <p data-exemple className="text-sm font-semibold text-navy-900">Example figures filled in. Type your own in the boxes below.</p>}
       <div className="grid gap-5 sm:grid-cols-2">
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={optionsDe(NATION)!} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues, phone bills, arrears. Not student loans: nothing wipes them." />
@@ -121,7 +122,6 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
           <NumberField id={f('vehicle')} label="Car value today" value={v.vehicle} onChange={set('vehicle')} unit="£" max={1_000_000} help="Car on finance? Put the loan in your debts; count the car only if you own it outright." />
         </div>
       </details>
-      <p className="text-sm font-medium text-navy-700">No button to press: the result below updates as you type.</p>
     </>
   );
   const lib = libellesTrame('en');
@@ -134,7 +134,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
     </div>
   ) : (
     <>
-      <Head label={ex ? `Example only, not you: ${gbp(v.debts)} of debts, ${gbp(surplus)} spare a month. Change the amounts above.` : 'Closest option for you'} value={best} rappel={ex ? '' : undefined} sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label="Closest option for you" value={best} verdict sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );
@@ -165,5 +165,6 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
       </div>
     </div>
   );
-  return <Shell id="options" form={form} result={result} after={after} />;
+  // Mention d'exemple posée par Shell, une fois le pays choisi (choisir le pays ne rend pas les chiffres siens).
+  return <Shell id="options" lang="en" exemple={attente ? undefined : { touched: chiffres, suppose: `Example for ${gbp(v.debts)} of debts and ${gbp(surplus)} spare a month` }} form={form} result={result} after={after} />;
 }

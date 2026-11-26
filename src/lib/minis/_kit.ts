@@ -1,4 +1,5 @@
 /** Petits outils communs aux calculateurs (fichier ignoré par le registre : préfixe « _ »). */
+import { P } from '../engine/params';
 import { formatMoney, formatPercent, formatNumber, displayDate } from '../format';
 export const gbp = (x: number, d = 0) => formatMoney(x, d, 'en');
 export const pct = (x: number, d = 1) => formatPercent(x, d, 'en');
@@ -17,5 +18,7 @@ export const nationInput = (label = 'Where you live') => ({ id: 'nation', label,
 /** Montants communs à plusieurs pages (dettes, reste mensuel) : retenus d'une page à l'autre (testeurs : « un exemple différent sur chaque page »). */
 export const DEBTS_KEY = 'debtoptionscheck-debts';
 export const SURPLUS_KEY = 'debtoptionscheck-surplus';
+/** Le personnage d'exemple unique du site (params-2026.json `exemple`, trame 2026-11-26). */
+export const EX = P.exemple.valeurs;
 /** Liens « réponse » vers les pages du site (chemins en dur côté client, sans importer le routeur). */
 export const path = (slug: string) => `/en/${slug}/`;

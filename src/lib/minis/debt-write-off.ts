@@ -1,7 +1,7 @@
 import type { MiniSpec } from '../mini-types';
 import { droCheck, ivaEstimate, dmpMonths, trustDeedEstimate, bankruptcyEstimate } from '../engine/debt';
 import { P } from '../engine/params';
-import { DEBTS_KEY, SURPLUS_KEY, gbp, num, nationInput, nationOf } from './_kit';
+import { EX, DEBTS_KEY, SURPLUS_KEY, gbp, num, nationInput, nationOf } from './_kit';
 /** Combien chaque solution efface, sur les chiffres du lecteur. */
 export default (): MiniSpec => ({
   title: 'How much each solution writes off',
@@ -9,9 +9,9 @@ export default (): MiniSpec => ({
   exemple: (v) => `Example for £${num(v.debt)} of debts and £${num(v.surplus)} a month spare`,
   inputs: [
     nationInput(),
-    { id: 'debt', label: 'Total unsecured debts', def: 12000, unit: '£', max: 5_000_000, remember: DEBTS_KEY },
-    { id: 'surplus', label: 'Spare each month after essentials', def: 60, unit: '£', max: 100_000, remember: SURPLUS_KEY },
-    { id: 'assets', label: 'Savings, valuables and home equity', def: 0, unit: '£', max: 10_000_000, avance: true },
+    { id: 'debt', label: 'Total unsecured debts', def: EX.debts, unit: '£', max: 5_000_000, remember: DEBTS_KEY },
+    { id: 'surplus', label: 'Spare each month after essentials', def: EX.surplus, unit: '£', max: 100_000, remember: SURPLUS_KEY },
+    { id: 'assets', label: 'Savings, valuables and home equity', def: EX.assets, unit: '£', max: 10_000_000, avance: true },
   ],
   run: (v) => {
     const n = nationOf(v.nation);

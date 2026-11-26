@@ -1,14 +1,14 @@
 import type { MiniSpec } from '../mini-types';
 import { ivaEstimate, dmpMonths } from '../engine/debt';
 import { P } from '../engine/params';
-import { DEBTS_KEY, gbp, num, path } from './_kit';
+import { EX, DEBTS_KEY, gbp, num, path } from './_kit';
 /** IVA : ce qui est versé en 5 ans (6 avec l'équité), les frais, ce que reçoivent les créanciers et ce qui est effacé. */
 export default (): MiniSpec => ({
   title: 'IVA calculator: what you pay and what is written off',
   cta: 'Compare every debt solution on your figures',
   exemple: (v) => `Example for £${num(v.debt)} of debts and £${num(v.monthly)} a month`,
   inputs: [
-    { id: 'debt', label: 'Total unsecured debts', def: 22000, unit: '£', max: 5_000_000, remember: DEBTS_KEY, help: 'Cards, loans, overdrafts, catalogues, arrears. Not your mortgage.' },
+    { id: 'debt', label: 'Total unsecured debts', def: EX.debts, unit: '£', max: 5_000_000, remember: DEBTS_KEY, help: 'Cards, loans, overdrafts, catalogues, arrears. Not your mortgage.' },
     { id: 'monthly', label: 'Monthly payment you can afford', def: 220, unit: '£', max: 100_000, help: 'What is left after rent or mortgage, bills, food and travel.' },
     { id: 'fees', label: 'Fees quoted by the insolvency practitioner', def: P.iva.averageFees, unit: '£', max: 100_000, avance: true, help: 'Taken from your payments. Ask for the total in writing.' },
     { id: 'home', label: 'Home value, if you own', def: 0, unit: '£', max: 10_000_000, avance: true },

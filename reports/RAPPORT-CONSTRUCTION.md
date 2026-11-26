@@ -71,3 +71,11 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
 3. Choisir son pays (bouton rapide) compte comme une saisie : la mention d'exemple de MiniSim disparaît alors que les montants restent ceux de l'exemple (contourné dans les specs du site).
 4. `exempleAide` « Type your own figures above » est faux quand la mention est posée au-dessus des champs (cas de l'accueil de ce site, corrigé localement).
 5. File du verrou Playwright : `lockf -t 600` échoue souvent sous charge (code 75) ; il a fallu boucler.
+
+## Portage de la factory du 2026-11-26 (BRIEF-PORTAGE-26) et tour 17
+- Fusion trois voies (base banc-A c78775f) : copiés tels quels (site = base) libelles-trame, mini-etat, mini-types, MiniSim, MiniSimAutonome, MentionExemple, NumberField, Clamp, Sources, LegalIdentity, GuideLayout, Fond (nouveau), tests 11-26 (nouveau), 11-25, testeurs-naifs, scripts check-trame, check-simulateurs, check-cookies, gen-flag-icon, check-layout. Conflits résolus à la main : kit.tsx (rappel masqué si vide ET pendant l'exemple, montant non coupé), PageLayout (sources en <details> de la trame, gris navy-700), BaseLayout (en-tête et pied bleus du site gardés, `data-nav-liens text-white`), test 11-14 (signe selon la locale).
+- package.json : `check` = `check:statique` + `check:navigateur` (sous verrou) ; `preview --host 127.0.0.1`.
+- Personnage d'exemple unique : params-2026.json `exemple` (12 000 £ de dettes, 60 £ de reste mensuel) ; minis DRO, write-off, faillite, IVA, DMP, trust deed et l'outil de l'accueil en partent (avant : 12 000 / 14 000 / 18 000 / 22 000 / 60 000 £).
+- Verdicts tus pendant l'exemple : outil de l'accueil (`Head verdict`, mention posée par `Shell`), DRO et charging order (`verdict: true`) ; plus de « Example: » dans les titres (CCJ, statute barred) ni de libellés de position (« above », « below »).
+- Doublon check-simulateurs : mini DRO de la page faillite remplacé par un lien `data-lien-outil` vers la page DRO (chiffres retenus).
+- Captures du tour 17 : port 47193, 3 cas `--neuf` (Darren accueil 15 000 / 1 900 / 1 850 Angleterre ; Chloe DRO 3 500 / 40 ; Margaret council tax Pays de Galles 1 900, 3 versements payés).

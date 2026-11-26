@@ -1,0 +1,18 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/debt-relief-order/
+03 même page, replis ouverts (« 03-en-debt-relief-order-replis-… »)
+04 /en/bailiffs/
+04 même page, replis ouverts (« 04-en-bailiffs-replis-… »)
+05 /en/council-tax-arrears/
+05 même page, replis ouverts (« 05-en-council-tax-arrears-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+06 /en/ (gestes : cliquer=[data-rapide] · taper=#accueil-debts=15000 · taper=#accueil-income=1900 · taper=#accueil-spending=1850)
+06 même page, replis ouverts (« 06-en-data-rapide-15000-1900-1850-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /en/debt-relief-order/ (gestes : cliquer=[data-boutons] button · taper=#outil-debt-relief-order-debts=3500 · taper=#outil-debt-relief-order-surplus=40)
+07 même page, replis ouverts (« 07-en-debt-relief-order-data-boutons-button-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /en/council-tax-arrears/ (gestes : cliquer=[data-boutons] button:nth-of-type(2) · taper=#outil-council-tax-arrears-annual=1900 · taper=#outil-council-tax-arrears-paid=3)
+08 même page, replis ouverts (« 08-en-council-tax-arrears-data-boutons-butt-replis-… »)
