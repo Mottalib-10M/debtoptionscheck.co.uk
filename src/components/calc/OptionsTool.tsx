@@ -7,16 +7,16 @@ import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { Shell, Head, Note } from './kit';
-import MentionExemple from './MentionExemple';
 import { debtOptions, type Nation } from '../../lib/engine/debt';
 import { P } from '../../lib/engine/params';
-import { DEBTS_KEY, NATION_KEY, gbp, num, nationInput, nationOf } from '../../lib/minis/_kit';
+import { DEBTS_KEY, NATION_KEY, SURPLUS_KEY, gbp, num, nationInput, nationOf } from '../../lib/minis/_kit';
 import { optionsDe, valeurRetenue } from '../../lib/mini-etat';
 import { libellesTrame } from '../../lib/libelles-trame';
 
 // Trame 2026-11-25 : « Where you live » vide par défaut et retenu, comme dans les mini-simulateurs (lib/mini-etat.ts).
 const NATION = nationInput();
 const MEMO: Array<[keyof typeof DEF, string]> = [['nation', NATION_KEY], ['debts', DEBTS_KEY]];
+// Reste du mois (revenu moins dépenses) : retenu pour les pages DRO, write-off et faillite dès que l'un des deux est saisi.
 const lire = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const ecrire = (k: string, x: number) => { try { if (x) localStorage.setItem(k, String(x)); else localStorage.removeItem(k); } catch { /* stockage bloqué */ } };
 
@@ -53,7 +53,7 @@ export function rows(v: typeof DEF, ex = false): Opt[] {
   if (n === 'ew') {
     const b = r.bankruptcy;
     out.push({ id: 'bk', short: 'Bankruptcy', badge: v.debts < 5000 ? 'Serious step: rarely needed for small debts' : 'Serious step: talk to an adviser first', name: 'Bankruptcy', what: 'Most debts wiped; what you own of value can be sold', status: 'maybe', why: b.homeAtRisk ? `A serious step: home equity over ${gbp(P.bankruptcy.homeEquityThreshold)} is at risk` : 'A serious step, usually when nothing else works. Things of value can be sold, including a home worth more than its mortgage (a modest car needed for work is usually kept); a few jobs are restricted',
-      cost: `${gbp(b.fee)} fee${b.ipaTotal > 0 ? ` + up to ${gbp(b.ipaTotal)} income payments` : ''}`, length: `${b.dischargeMonths} months (income payments up to ${P.bankruptcy.ipaMaxMonths} months)`, writeOff: b.ipaTotal > 0 ? `${gbp(v.debts)} of debts, but you may have to pay up to ${gbp(b.ipaTotal)} first (money left each month, for up to ${P.bankruptcy.ipaMaxMonths / 12} years)` : gbp(v.debts), href: '/en/bankruptcy/' });
+      cost: `${gbp(b.fee)} fee${b.ipaTotal > 0 ? ` + up to ${gbp(b.ipaTotal)} income payments` : ''}`, length: `${b.dischargeMonths} months (income payments up to ${P.bankruptcy.ipaMaxMonths} months)`, writeOff: `Most debts, but things of value can be sold${b.ipaTotal > 0 ? ` and you may pay up to ${gbp(b.ipaTotal)} from your income first` : ''}. Talk to an adviser first`, href: '/en/bankruptcy/' });
   }
   const m = r.dmp;
   out.push({ id: 'dmp', short: 'Payment plan with your lenders', badge: Number.isFinite(m) && s > 0 && m > 120 ? 'Possible but very long' : undefined, name: 'Payment plan or debt management plan (DMP)', what: 'Repay everything at a lower monthly rate, agreed with your lenders by you or a free adviser', status: Number.isFinite(m) && s > 0 ? (m > 120 ? 'maybe' : 'open') : 'closed', why: s <= 0 ? 'Needs money left over each month' : m > 120 ? `Would take about ${Math.round(m / 12)} years${ex ? ' in this example' : ''}: ask an adviser about faster routes (on a low fixed income, lenders sometimes write debts off)` : 'Informal: repays everything, interest usually frozen',
@@ -87,6 +87,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   // Le total des lignes remplace « Essential spending » dès qu'une ligne est saisie.
   const ligne = (k: string) => (x: number) => { const n = { ...lignes, [k]: x }; setLignes(n); set('spending')(Object.values(n).reduce((a, b) => a + b, 0)); };
   const surplus = v.income - v.spending;
+  useEffect(() => { if (touched.income || touched.spending) ecrire(SURPLUS_KEY, Math.max(0, surplus)); }, [surplus, touched.income, touched.spending]);
   // Choisir où l'on vit ne rend pas les chiffres d'exemple siens : la mention d'exemple reste.
   const chiffres = Object.fromEntries(Object.entries(touched).filter(([k]) => k !== 'nation'));
   const ex = !Object.keys(chiffres).length;
@@ -95,7 +96,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
   const f = (k: string) => `${id}-${k}`;
   const form = (
     <>
-      <MentionExemple lang="en" touched={chiffres} modifiables={8} suppose="These are example figures, not yours" />
+      {ex && <p data-exemple className="text-sm font-semibold text-navy-900">Example figures filled in. Type your own in the boxes below.</p>}
       <div className="grid gap-5 sm:grid-cols-2">
         <SelectField id={f('nation')} label="Where you live" value={String(v.nation)} onChange={(x) => set('nation')(Number(x))} options={optionsDe(NATION)!} help="Scotland has its own debt solutions; Northern Ireland its own limits." />
         <NumberField id={f('debts')} label="Total debts (not your mortgage)" value={v.debts} onChange={set('debts')} unit="£" max={5_000_000} help="Cards, loans, overdrafts, buy now pay later, catalogues, phone bills, arrears. Not student loans: nothing wipes them." />
@@ -109,7 +110,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         </div>
       </details>
       <div className="grid gap-5 sm:grid-cols-2">
-        <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Owners: a DRO is usually closed if the home is worth more than the mortgage. Card and loan lenders cannot take your home without going to court first." />
+        <SelectField id={f('own')} label="Do you own your home?" value={String(v.own)} onChange={(x) => set('own')(Number(x))} options={[{ value: '0', label: 'No (renting or living with family)' }, { value: '1', label: 'Yes, alone or with someone' }]} help="Own your home? The free 12-month write-off (debt relief order) is usually not possible if the home is worth more than the mortgage. Card and loan lenders cannot take your home without going to court first." />
         {v.own === 1 && <NumberField id={f('home')} label="Home value today" value={v.home} onChange={set('home')} unit="£" max={10_000_000} />}
         {v.own === 1 && <NumberField id={f('secured')} label="Mortgage and secured loans left" value={v.secured} onChange={set('secured')} unit="£" max={10_000_000} />}
       </div>
@@ -133,8 +134,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
     </div>
   ) : (
     <>
-      <MentionExemple lang="en" touched={chiffres} modifiables={8} suppose={`Example for £${num(v.debts)} of debts and £${num(surplus)} left each month`} />
-      <Head label={ex ? `Not your result: someone with ${gbp(v.debts)} of debts` : 'Closest option for you'} value={ex ? `Example: ${best[0].toLowerCase()}${best.slice(1)}` : best} rappel={ex ? '' : undefined} sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label={ex ? `Example only, not you: ${gbp(v.debts)} of debts, ${gbp(surplus)} spare a month. Change the amounts above.` : 'Closest option for you'} value={best} rappel={ex ? '' : undefined} sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );
@@ -145,6 +145,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
         <li><strong>Pay these first:</strong> rent or mortgage, council tax, energy, court fines.</li>
         <li><strong>Court claim form?</strong> Reply within 14 days.</li>
         <li><strong>Behind on gas or electricity?</strong> Suppliers must offer a payment plan first; cutting you off is rare. Ask your supplier for a plan.</li>
+        <li><strong>On a pension or benefits?</strong> Ask your council for Council Tax Reduction.</li>
         <li><strong>Partner died?</strong> Debts only in their name are paid from what they left, not by you; joint debts are yours. Check with a free adviser before paying.</li>
         <li><strong>Being chased?</strong> A free adviser can pause chasing and interest for 60 days: <a className="underline" href="/en/breathing-space/">breathing space</a> · <a className="underline" href="/en/bailiffs/">bailiff fees</a> · <a className="underline" href="/en/council-tax-arrears/">council tax arrears</a>.</li>
       </ul>

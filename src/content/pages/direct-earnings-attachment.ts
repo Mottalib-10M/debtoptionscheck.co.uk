@@ -10,7 +10,7 @@ export default definePage({
   defaults: {},
   en: {
     slug: 'direct-earnings-attachment',
-    nav: 'DWP taking money from wages (DEA)',
+    nav: 'Benefits office taking money from wages',
     card: 'What DWP can take from your pay, at the standard or higher rate.',
     title: 'Direct earnings attachment 2026: DEA rates table, calculator',
     description: 'Direct earnings attachment calculator: what DWP can take from your net pay at the standard or higher rate, from the 2026 tables, with the 60% pay floor.',

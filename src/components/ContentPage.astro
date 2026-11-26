@@ -38,7 +38,7 @@ const homeHref = route('home', lang);
     <div class="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:pt-8">
       <h1 class="text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 max-w-4xl text-base sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
-      <p class="independant mt-2 text-sm">Independent site, not a government service: estimates, not advice. Free help from StepChange, National Debtline or MoneyHelper.</p>
+      <p class="independant mt-2 text-sm">Independent site, not a government service: estimates, not advice. Free help: <a class="underline" href={P.sources.stepChange.url} target="_blank" rel="nofollow noopener noreferrer">StepChange</a>, <a class="underline" href={P.sources.nationalDebtline.url} target="_blank" rel="nofollow noopener noreferrer">National Debtline</a> or <a class="underline" href={P.sources.moneyHelper.url} target="_blank" rel="nofollow noopener noreferrer">MoneyHelper</a> (phone or online).</p>
     </div>
   </section>
   <article>

@@ -57,3 +57,17 @@ Pas remesuré dans Chrome. Repris de la liste fermée de l'étude KP du 2026-11-
   1. Lancer trois nouveaux testeurs sur b1520aa (profils adulte, jeune, senior, prompt identique à `tour15`).
   2. Si chaque note et chaque moyenne sont ≥ 7, copier le tour à la racine de reports/test-naif-2026-11-25/ (testeur-1..3.md, synthese.md, version.txt = b1520aa), puis lancer `python3 ~/Documents/GitHub/_trame/check-test-naif.py . --moyenne-min=7`.
 - Retours récurrents non retenus (recette) : pages longues, sigles et sources SI visibles, exemples propres à chaque page, pas de bouton de calcul. Si l'éditeur veut franchir le seuil, le levier le plus fort serait de replier le texte de fond (Steps, tableaux, sources) sous l'outil : c'est une décision de trame.
+
+## Portage de la trame 2026-11-25 et tour 16 (2026-11-26) — arrêt demandé par l'éditeur
+- **Trame portée (commit 935450f, `npm run check` à 0 sous le verrou)** : fichiers §1 copiés ; libelles-trame, mini-types, format, MiniSim, MiniSimAutonome repris du gabarit (le site ne les avait pas modifiés) ; BaseLayout fusionné (identité du site gardée) ; menu par situation (3 rubriques avec `sub` : « I want my debts gone », « Lenders are chasing me », « Bailiffs, council tax or wages ») ; « Where you live » vide par défaut, 3 boutons rapides, retenu (`debtoptionscheck-nation`) dans DRO, write-off, statute barred et l'outil de l'accueil ; dettes et reste mensuel retenus d'une page à l'autre (`debtoptionscheck-debts`, `-surplus`) ; texte de fond des pages et de l'accueil replié sous « Read the full guide » ; exemple DRO aligné sur l'accueil (épargne et voiture à 0). Pas de `navChoix` : aucune page par nation.
+- **Tour 16** (reports/test-naif-2026-11-26-tour16, version 935450f) : 6/6/8, 6/5/7, 6/5/7 → Clarté 6,0, Facilité 5,3, Utilité 7,3. Recul. Synthèse dans le dossier.
+- **Corrections du tour 16 (commit suivant, non testées)** : libellé « above » de l'accueil, une seule mention d'exemple dans le résultat, sigle DRO expliqué, « Benefits office taking money from wages », carte faillite, liens conseillers dans le bandeau des pages, council tax « Choose England or Wales » vide, puce retraités, « That is not bailiffs ». Build et vitest (103) OK ; **`npm run check` complet interrompu par le stop** : à relancer.
+- Script de captures prêt pour le tour suivant : scratchpad `cap-debt.sh` (port 47093, gestes `cliquer=[data-rapide]|taper=#accueil-debts=6000`), temporaire.
+- `check-test-naif.py` ne passe pas (tour 16 sous le seuil).
+
+### Défauts de trame vus pendant ce portage
+1. captures.mjs déplie toutes les rubriques du menu, mais `<details name="menu">` est exclusif : une seule reste ouverte sur la capture, les testeurs croient que le menu ouvre la mauvaise rubrique.
+2. captures.mjs ne vérifie pas que le serveur répond pour le bon site : un `astro preview` d'un autre site sur le même port (6093) a donné un tour de captures d'un autre site sans erreur.
+3. Choisir son pays (bouton rapide) compte comme une saisie : la mention d'exemple de MiniSim disparaît alors que les montants restent ceux de l'exemple (contourné dans les specs du site).
+4. `exempleAide` « Type your own figures above » est faux quand la mention est posée au-dessus des champs (cas de l'accueil de ce site, corrigé localement).
+5. File du verrou Playwright : `lockf -t 600` échoue souvent sous charge (code 75) ; il a fallu boucler.
