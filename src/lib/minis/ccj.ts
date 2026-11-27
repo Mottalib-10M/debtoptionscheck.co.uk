@@ -9,6 +9,8 @@ export default (): MiniSpec => ({
   title: 'CCJ dates and interest',
   cta: 'If you cannot pay: breathing space (60 days of protection)',
   exemple: 'Example for a £6,200 card debt judgment dated the 10th of this month',
+  ensuite: { texte: `Pay in full within one month of the judgment to have it removed; afterwards, ask the court for a certificate (${gbp(P.ccj.certificateFee)}).`, lien: ['County court judgments (GOV.UK) →', P.sources.ccjGuide.url] },
+  lignesLibres: 'Dates and judgment interest: the register date comes first.',
   inputs: [
     { id: 'amount', label: 'Amount of the judgment', def: 6200, unit: '£', max: 10_000_000 },
     { id: 'day', label: 'Day of the judgment', def: 10, max: 31, help: 'On the court letter (it may say N30 at the top). Only a claim form so far? There is no judgment yet: reply within 14 days.' },

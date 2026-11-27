@@ -22,3 +22,5 @@ export const SURPLUS_KEY = 'debtoptionscheck-surplus';
 export const EX = P.exemple.valeurs;
 /** Liens « réponse » vers les pages du site (chemins en dur côté client, sans importer le routeur). */
 export const path = (slug: string) => `/en/${slug}/`;
+/** Étape suivante commune (trame 2026-11-27) : conseiller gratuit, source params `moneyHelper` (annuaire officiel MoneyHelper). */
+export const ADVISER: [string, string] = ['Find a free debt adviser (MoneyHelper) →', P.sources.moneyHelper.url];

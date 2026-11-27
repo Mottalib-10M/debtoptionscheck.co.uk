@@ -7,6 +7,7 @@ export default (): MiniSpec => ({
   title: 'Bankruptcy cost calculator',
   cta: 'Would a DRO be cheaper?',
   exemple: (v) => `Example for £${num(v.debt)} of debts and £${num(v.surplus)} a month spare`,
+  ensuite: { texte: `You apply online on GOV.UK and pay the ${gbp(P.bankruptcy.fee)} fee. Talk to a free debt adviser before you apply.`, lien: ['Becoming bankrupt (GOV.UK) →', P.sources.bankruptcy.url] },
   inputs: [
     { id: 'debt', label: 'Total debts', def: EX.debts, unit: '£', max: 50_000_000, remember: DEBTS_KEY },
     { id: 'surplus', label: 'Spare each month after reasonable living costs', def: EX.surplus, unit: '£', max: 100_000, remember: SURPLUS_KEY },
@@ -18,9 +19,8 @@ export default (): MiniSpec => ({
     const rows: Array<[string, string]> = [
       ['Application fee', gbp(r.fee)],
       [`Income payments (up to ${P.bankruptcy.ipaMaxMonths} months)`, r.ipaMonthly > 0 ? `${gbp(r.ipaMonthly)} × ${r.ipaMonths} = ${gbp(r.ipaTotal)}` : 'None'],
-      ['Debts released after', `${r.dischargeMonths} months`],
     ];
     if (v.home > 0) rows.push(['Equity in your home', gbp(r.equity)]);
-    return { head: ['What bankruptcy may cost you', gbp(r.totalCost)], rows, alert: r.homeAtRisk ? `Equity over ${gbp(P.bankruptcy.homeEquityThreshold)}: the trustee can sell your share or ask a partner to buy it.` : undefined, note: 'England and Wales. The trustee decides the income payments; anything you own of value can be sold.' };
+    return { head: ['What bankruptcy may cost you', gbp(r.totalCost)], rows, details: [['Debts released after', `${r.dischargeMonths} months`]], alert: r.homeAtRisk ? `Equity over ${gbp(P.bankruptcy.homeEquityThreshold)}: the trustee can sell your share or ask a partner to buy it.` : undefined, note: 'England and Wales. The trustee decides the income payments; anything you own of value can be sold.' };
   },
 });

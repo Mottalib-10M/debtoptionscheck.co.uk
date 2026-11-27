@@ -1,12 +1,13 @@
 import type { MiniSpec } from '../mini-types';
 import { droCheck, ivaEstimate, dmpMonths, trustDeedEstimate, bankruptcyEstimate } from '../engine/debt';
 import { P } from '../engine/params';
-import { EX, DEBTS_KEY, SURPLUS_KEY, gbp, num, nationInput, nationOf } from './_kit';
+import { EX, DEBTS_KEY, SURPLUS_KEY, gbp, num, nationInput, nationOf, ADVISER } from './_kit';
 /** Combien chaque solution efface, sur les chiffres du lecteur. */
 export default (): MiniSpec => ({
   title: 'How much each solution writes off',
   cta: 'Full check with your budget',
   exemple: (v) => `Example for £${num(v.debt)} of debts and £${num(v.surplus)} a month spare`,
+  ensuite: { texte: 'Take these figures to a free debt adviser: they check which route you can use on your full budget.', lien: ADVISER },
   inputs: [
     nationInput(),
     { id: 'debt', label: 'Total unsecured debts', def: EX.debts, unit: '£', max: 5_000_000, remember: DEBTS_KEY },

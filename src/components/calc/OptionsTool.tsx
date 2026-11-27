@@ -134,7 +134,7 @@ export default function OptionsTool({ id = 'accueil' }: { id?: string }) {
     </div>
   ) : (
     <>
-      <Head label="Closest option for you" value={best} verdict sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
+      <Head label="Option that matches your figures" value={best} verdict sub={`${bestWhy}. Money left each month: ${gbp(surplus)}.`} />
       <Note>Estimates from the official limits, not advice. A free adviser (StepChange, National Debtline, MoneyHelper) checks your budget and sets any of these up at no cost.</Note>
     </>
   );

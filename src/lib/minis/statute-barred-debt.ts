@@ -1,6 +1,6 @@
 import type { MiniSpec } from '../mini-types';
 import { statuteBarredDate, limitationYears, isoOf } from '../engine/debt';
-import { dateEn, monthOptions, nationInput, nationOf, yesNo, yearOptions } from './_kit';
+import { dateEn, monthOptions, nationInput, nationOf, yesNo, yearOptions, ADVISER } from './_kit';
 import { BUILD_TODAY } from '../today';
 const [Y] = BUILD_TODAY.split('-').map(Number);
 /** Prescription : 6 ans (Angleterre, pays de Galles, Irlande du Nord), 5 en Écosse, 12 pour le capital d'un reliquat de prêt immobilier. */
@@ -8,6 +8,8 @@ export default (): MiniSpec => ({
   title: 'Statute barred debt date',
   cta: 'If a court claim arrives: CCJ',
   exemple: 'Example for a card last paid in March six years ago',
+  ensuite: { texte: 'Find the date of your last payment on your statements, and talk to a free debt adviser before you reply to a collector.', lien: ADVISER },
+  lignesLibres: 'Dates and time limits, no amount.',
   inputs: [
     nationInput('Which part of the UK the agreement was made in'),
     { id: 'month', label: 'Month of your last payment or written acknowledgment', def: 3, options: monthOptions() },
