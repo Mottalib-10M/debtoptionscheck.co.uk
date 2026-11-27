@@ -7,7 +7,7 @@ const P = raw;
 
 export type Nation = 'ew' | 'scot' | 'ni';
 const r2 = (x: number) => Math.round(x * 100) / 100;
-const pos = (x: number) => (Number.isFinite(x) && x > 0 ? x : 0);
+const pos = (x: number | undefined) => (typeof x === "number" && Number.isFinite(x) && x > 0 ? x : 0);
 
 /* ---------------- Dates (ISO AAAA-MM-JJ, sans fuseau) ---------------- */
 export function addMonths(iso: string, months: number): string {
