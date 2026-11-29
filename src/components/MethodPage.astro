@@ -19,8 +19,12 @@ const path = route('method', lang);
 const sources = Object.values(P.sources);
 const iva = M.ivaEstimate({ debt: 22000, monthly: 220 });
 ---
-<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} heros>
+  <section slot="hero" class="bandeau">
+    <div class="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:pt-8">
+      <h1 class="text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
     <p>Every limit, fee and rate on this site sits in one data file, read on {d(P.retrieved_at)} from legislation.gov.uk, GOV.UK and the free advice services. No page types a figure by hand: tables and examples are computed from that file by the same engine as the calculators.</p>
     <h2>1. Eligibility tests</h2>

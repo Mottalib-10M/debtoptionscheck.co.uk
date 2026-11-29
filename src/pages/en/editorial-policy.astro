@@ -4,9 +4,13 @@ import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data
 import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
-<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the UK debt rules and thresholds published here come from, how they become a calculator, who answers for them, how often they are checked and what happens after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the UK debt rules and thresholds published here come from, how they become a calculator, who answers for them, how often they are checked and what happens after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false} heros>
+  <section slot="hero" class="bandeau">
+    <div class="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:pt-8">
+      <h1 class="text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">Editorial policy and corrections</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>A wrong threshold can make someone think they qualify for a solution they do not, or rule out one that would help. Here is where our figures come from and what we do when one is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every figure and every rule summed up here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Sources</h2>
